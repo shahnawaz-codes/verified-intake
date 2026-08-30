@@ -7,15 +7,17 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "eval": "npx tsx scripts/eval.ts"
+    "eval": "node scripts/eval.js"
   },
   "dependencies": {
     "@langchain/anthropic": "^0.3.12",
-    "@langchain/core": "^0.3.40",
-    "@langchain/langgraph": "^0.2.45",
+    "@langchain/core": "^1.2.9",
+    "@langchain/google-genai": "^2.3.0",
+    "@langchain/langgraph": "^1.4.13",
     "@langchain/openai": "^0.4.4",
     "better-sqlite3": "^11.8.0",
     "clsx": "^2.1.1",
+    "dotenv": "^17.4.2",
     "lucide-react": "^0.475.0",
     "next": "^15.1.7",
     "react": "^19.0.0",

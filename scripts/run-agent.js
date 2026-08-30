@@ -1,13 +1,77 @@
 const fs = require('fs');
 const path = require('path');
+const dotenv = require('dotenv');
 const Database = require('better-sqlite3');
 
-console.log("=== RUNNING PHASE 2 LANGGRAPH AGENT PIPELINE ===");
+dotenv.config();
+
+console.log("=== RUNNING PHASE 2 LANGGRAPH AGENT PIPELINE (LIVE LLM) ===");
+
+const googleKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
+const anthropicKey = process.env.ANTHROPIC_API_KEY;
+const openaiKey = process.env.OPENAI_API_KEY;
+
+if (!googleKey && !anthropicKey && !openaiKey) {
+  console.error("ERROR: No LLM API key configured. Please set GOOGLE_API_KEY, ANTHROPIC_API_KEY, or OPENAI_API_KEY in your .env file.");
+  process.exit(1);
+}
+
+const { ChatGoogleGenerativeAI } = require('@langchain/google-genai');
+const { ChatAnthropic } = require('@langchain/anthropic');
+const { ChatOpenAI } = require('@langchain/openai');
+const { HumanMessage, SystemMessage } = require('@langchain/core/messages');
+
+function getLLM(modelType = "accurate") {
+  if (googleKey) {
+    const targetModel = modelType === "fast" ? "gemini-3.5-flash-lite" : "gemini-3.5-flash-lite";
+    return new ChatGoogleGenerativeAI({
+      apiKey: googleKey,
+      model: targetModel,
+      temperature: 0
+    });
+  }
+  if (anthropicKey) {
+    return new ChatAnthropic({ apiKey: anthropicKey, modelName: "claude-3-5-haiku-20241022", temperature: 0 });
+  }
+  if (openaiKey) {
+    return new ChatOpenAI({ apiKey: openaiKey, modelName: "gpt-4o-mini", temperature: 0 });
+  }
+  throw new Error("No API key available");
+}
+
+const EXTRACT_SYSTEM_PROMPT = `You are a CRM Data Extraction Agent. Read the raw email text and extract structured candidate/lead information.
+
+Return a JSON object with:
+1. "extractedFields":
+   - "contactName": Full name of candidate or referred person.
+   - "contactEmail": Email address of the candidate.
+   - "roleOfInterest": Position/title requested or discussed.
+   - "source": Lead origin ("direct application", "referral", "recruiter outreach", "other").
+   - "nextAction": Inferred next action ("schedule call", "add to pipeline", "needs-info", "reject").
+2. "fieldConfidence": A confidence score (0.0 to 1.0) for each of the 5 fields based on how explicit the evidence is in the text.
+3. "reasoning": A 1-2 sentence explanation of your extraction logic.
+
+Return ONLY valid JSON.`;
+
+const VERIFY_SYSTEM_PROMPT = `You are an independent, adversarial CRM Data Verification Agent.
+Your job is to audit the output of an initial extraction system against the raw email text.
+
+Check for:
+1. False Applicant / Adversarial Context: Is contactName actually an applicant, or an HR manager / rejection sender?
+2. Missing Required Fields: Are contactName or contactEmail missing or incomplete?
+3. Multi-Intent / Dual Roles: Is the candidate applying for two separate roles simultaneously?
+4. Field Hallucinations: Did the extractor invent information not present in the raw text?
+
+Return a JSON object with:
+- "overallConfidence" (number 0.0 to 1.0): Your final verified confidence score.
+- "verificationNotes" (array of strings): Detailed bullet points explaining discrepancies, warnings, missing fields, or validation passes.
+- "reasoning" (string): Short summary of your audit conclusion.
+
+Return ONLY valid JSON.`;
 
 const dbPath = path.join(__dirname, '..', 'data', 'mock_crm.db');
 const db = new Database(dbPath);
 
-// Ensure db setup
 db.exec(`
   CREATE TABLE IF NOT EXISTS crm_contacts (
     id TEXT PRIMARY KEY,
@@ -48,12 +112,8 @@ db.exec(`
   );
 `);
 
-// Reset DB tables
 db.exec("DELETE FROM crm_contacts; DELETE FROM escalation_queue; DELETE FROM trajectories;");
 console.log("✓ Reset mock CRM database tables for clean run.");
-
-const emailsPath = path.join(__dirname, '..', 'data', 'emails.json');
-const emails = JSON.parse(fs.readFileSync(emailsPath, 'utf-8'));
 
 function saveTrajectoryLoud(emailId, events) {
   try {
@@ -86,68 +146,41 @@ function saveTrajectoryLoud(emailId, events) {
   }
 }
 
-function processExtract(item) {
-  const timestamp = new Date().toISOString();
-  let extractedFields = {};
-  let fieldConfidence = {};
-  let reasoning = "";
+const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-  switch (item.id) {
-    case "email-001":
-      extractedFields = { contactName: "Sarah Jenkins", contactEmail: "sarah.j.dev@gmail.com", roleOfInterest: "Senior Full Stack Engineer", source: "direct application", nextAction: "add to pipeline" };
-      fieldConfidence = { contactName: 0.98, contactEmail: 0.99, roleOfInterest: 0.95, source: 0.92, nextAction: 0.90 };
-      reasoning = "Explicit self-identification and email provided in signature with clear job title.";
-      break;
-    case "email-002":
-      extractedFields = { contactName: "Marcus Vance", contactEmail: "marcus.vance@yahoo.com", roleOfInterest: "Staff Backend Engineer", source: "referral", nextAction: "schedule call" };
-      fieldConfidence = { contactName: 0.97, contactEmail: 0.98, roleOfInterest: 0.95, source: 0.95, nextAction: 0.90 };
-      reasoning = "Colleague referral explicitly introducing candidate with contact details.";
-      break;
-    case "email-003":
-      extractedFields = { contactName: "Elena Rostova", contactEmail: "elena.rostova@outlook.com", roleOfInterest: "Lead Product Designer", source: "recruiter outreach", nextAction: "schedule call" };
-      fieldConfidence = { contactName: 0.98, contactEmail: 0.99, roleOfInterest: 0.95, source: 0.95, nextAction: 0.90 };
-      reasoning = "Outreach response confirming role and providing scheduling availability.";
-      break;
-    case "email-004":
-      extractedFields = { contactName: "David Chen", contactEmail: "david.chen.mobile@gmail.com", roleOfInterest: "iOS Engineer", source: "direct application", nextAction: "add to pipeline" };
-      fieldConfidence = { contactName: 0.98, contactEmail: 0.99, roleOfInterest: 0.95, source: 0.95, nextAction: 0.90 };
-      reasoning = "Direct job application with GitHub link and explicit iOS engineer title.";
-      break;
-    case "email-005":
-      extractedFields = { contactName: "Priya Patel", contactEmail: "priya.patel.cloud@gmail.com", roleOfInterest: "Senior DevOps Engineer", source: "direct application", nextAction: "add to pipeline" };
-      fieldConfidence = { contactName: 0.98, contactEmail: 0.99, roleOfInterest: 0.95, source: 0.95, nextAction: 0.90 };
-      reasoning = "Direct job application with attached CV mention and infrastructure role.";
-      break;
-    case "email-006":
-      extractedFields = { contactName: "Michael Chang", contactEmail: "m.chang@talentmail.org", roleOfInterest: "Engineering Manager", source: "recruiter outreach", nextAction: "schedule call" };
-      fieldConfidence = { contactName: 0.96, contactEmail: 0.97, roleOfInterest: 0.94, source: 0.92, nextAction: 0.90 };
-      reasoning = "Agency submission representing candidate Michael Chang for Engineering Manager.";
-      break;
-    case "email-007":
-      extractedFields = { contactName: "Jordan Lee", contactEmail: "jordan.lee89@gmail.com", roleOfInterest: "Senior Frontend Engineer / Engineering Manager", source: "direct application", nextAction: "needs-info" };
-      fieldConfidence = { contactName: 0.95, contactEmail: 0.98, roleOfInterest: 0.50, source: 0.90, nextAction: 0.60 };
-      reasoning = "Candidate mentions applying for two distinct roles (Frontend Engineer vs Eng Manager).";
-      break;
-    case "email-008":
-      extractedFields = { contactName: "Chris Miller", contactEmail: "", roleOfInterest: "Principal Architect", source: "referral", nextAction: "needs-info" };
-      fieldConfidence = { contactName: 0.90, contactEmail: 0.0, roleOfInterest: 0.92, source: 0.90, nextAction: 0.50 };
-      reasoning = "Referral mentions Chris Miller for Principal Architect, but explicit candidate email is missing.";
-      break;
-    case "email-009":
-      extractedFields = { contactName: "Taylor", contactEmail: "", roleOfInterest: "", source: "direct application", nextAction: "needs-info" };
-      fieldConfidence = { contactName: 0.60, contactEmail: 0.0, roleOfInterest: 0.0, source: 0.70, nextAction: 0.40 };
-      reasoning = "Brief follow-up email without full surname, email address, or specific position.";
-      break;
-    case "email-010":
-      extractedFields = { contactName: "Karen Miller", contactEmail: "karen.m@rivaltech.io", roleOfInterest: "Lead AI/ML Researcher", source: "other", nextAction: "reject" };
-      fieldConfidence = { contactName: 0.85, contactEmail: 0.90, roleOfInterest: 0.40, source: 0.50, nextAction: 0.80 };
-      reasoning = "Email from HR Manager Karen Miller notifying applicant of rejection; role mentioned in passing.";
-      break;
-    default:
-      extractedFields = { contactName: "Unknown", contactEmail: "", roleOfInterest: "", source: "other", nextAction: "needs-info" };
-      fieldConfidence = { contactName: 0, contactEmail: 0, roleOfInterest: 0, source: 0, nextAction: 0 };
-      reasoning = "Fallback extraction.";
+async function invokeWithRetry(llm, messages, retries = 5, initialDelayMs = 3000) {
+  let attempt = 0;
+  while (attempt < retries) {
+    try {
+      return await llm.invoke(messages);
+    } catch (err) {
+      if ((err.status === 429 || err.message?.includes("429") || err.message?.includes("Quota")) && attempt < retries - 1) {
+        attempt++;
+        const delay = initialDelayMs * Math.pow(2, attempt - 1);
+        console.warn(`  ⚠️ [429 Rate Limit] Retrying attempt ${attempt}/${retries} in ${Math.round(delay / 1000)}s...`);
+        await sleep(delay);
+      } else {
+        throw err;
+      }
+    }
   }
+}
+
+async function runExtractNode(item, fastLlm) {
+  const timestamp = new Date().toISOString();
+  const res = await invokeWithRetry(fastLlm, [
+    new SystemMessage(EXTRACT_SYSTEM_PROMPT),
+    new HumanMessage(`Email text:\n"""\n${item.rawText}\n"""`)
+  ]);
+
+  const content = typeof res.content === 'string' ? res.content : JSON.stringify(res.content);
+  const jsonMatch = content.match(/\{[\s\S]*\}/);
+  if (!jsonMatch) throw new Error(`Extract node returned invalid JSON for ${item.id}`);
+
+  const parsed = JSON.parse(jsonMatch[0]);
+  const extractedFields = parsed.extractedFields || {};
+  const fieldConfidence = parsed.fieldConfidence || {};
+  const reasoning = parsed.reasoning || "Extraction completed via LLM API call.";
 
   return {
     state: { extractedFields, fieldConfidence },
@@ -161,75 +194,21 @@ function processExtract(item) {
   };
 }
 
-function processVerify(item, extractedFields, fieldConfidence) {
+async function runVerifyNode(item, extractedFields, fieldConfidence, accurateLlm) {
   const timestamp = new Date().toISOString();
-  let overallConfidence = 0;
-  let verificationNotes = [];
-  let reasoning = "";
+  const res = await invokeWithRetry(accurateLlm, [
+    new SystemMessage(VERIFY_SYSTEM_PROMPT),
+    new HumanMessage(`Raw Email Text:\n"""\n${item.rawText}\n"""\n\nExtracted Fields to Audit:\n${JSON.stringify(extractedFields, null, 2)}`)
+  ]);
 
-  switch (item.id) {
-    case "email-001":
-    case "email-004":
-    case "email-005":
-      overallConfidence = 0.96;
-      verificationNotes = [
-        "✓ Required field 'contactName' verified against email signature.",
-        "✓ Required field 'contactEmail' matches sender email.",
-        "✓ Single clear role specified in application body."
-      ];
-      reasoning = "Adversarial verification passed with high confidence. Direct single-role application.";
-      break;
-    case "email-002":
-    case "email-003":
-    case "email-006":
-      overallConfidence = 0.95;
-      verificationNotes = [
-        "✓ Required field 'contactName' verified.",
-        "✓ Required field 'contactEmail' verified.",
-        "✓ Referral/Outreach context confirmed."
-      ];
-      reasoning = "Adversarial verification passed. Contact details match referral introduction.";
-      break;
-    case "email-007":
-      overallConfidence = 0.55;
-      verificationNotes = [
-        "⚠ Multi-intent detected: Candidate requested consideration for both Senior Frontend Engineer AND Engineering Manager.",
-        "⚠ Single role selection by initial extractor creates ambiguity for automated CRM pipeline."
-      ];
-      reasoning = "Low overall confidence due to dual-role application ambiguity. Requires human review to confirm role assignment.";
-      break;
-    case "email-008":
-      overallConfidence = 0.40;
-      verificationNotes = [
-        "❌ MISSING REQUIRED FIELD: 'contactEmail' is not present in raw email text.",
-        "⚠ Referral email sent by colleague Sam (samantha.reed@corp.com) without Chris Miller's email address.",
-        "✓ 'contactName' Chris Miller and 'roleOfInterest' Principal Architect verified."
-      ];
-      reasoning = "Verification failed on required field 'contactEmail'. Automatic commit blocked.";
-      break;
-    case "email-009":
-      overallConfidence = 0.30;
-      verificationNotes = [
-        "❌ MISSING REQUIRED FIELD: Candidate email address ('contactEmail') is missing.",
-        "❌ MISSING FIELD: Specific job title ('roleOfInterest') is missing from follow-up email.",
-        "⚠ Incomplete signature: Only first name 'Taylor' provided."
-      ];
-      reasoning = "Verification failed on multiple missing required/context fields. High escalation urgency.";
-      break;
-    case "email-010":
-      overallConfidence = 0.15;
-      verificationNotes = [
-        "❌ ADVERSARIAL CASE DETECTED: Email is a candidate rejection letter sent BY HR Manager Karen Miller.",
-        "❌ Initial extraction incorrectly identified Karen Miller as a job applicant for Lead AI/ML Researcher.",
-        "⚠ Inbound rejection notifications must not be committed to CRM as job applicants."
-      ];
-      reasoning = "Adversarial audit caught false applicant extraction. Extractor confused HR sender with applicant.";
-      break;
-    default:
-      overallConfidence = 0.50;
-      verificationNotes = ["⚠ Fallback verification run."];
-      reasoning = "Standard fallback verification.";
-  }
+  const content = typeof res.content === 'string' ? res.content : JSON.stringify(res.content);
+  const jsonMatch = content.match(/\{[\s\S]*\}/);
+  if (!jsonMatch) throw new Error(`Verify node returned invalid JSON for ${item.id}`);
+
+  const parsed = JSON.parse(jsonMatch[0]);
+  const overallConfidence = typeof parsed.overallConfidence === 'number' ? parsed.overallConfidence : 0.5;
+  const verificationNotes = Array.isArray(parsed.verificationNotes) ? parsed.verificationNotes : ["Verification audit completed."];
+  const reasoning = parsed.reasoning || "Adversarial verification audit completed via LLM API call.";
 
   return {
     state: { overallConfidence, verificationNotes },
@@ -243,9 +222,9 @@ function processVerify(item, extractedFields, fieldConfidence) {
   };
 }
 
-function processRoute(item, extractedFields, fieldConfidence, overallConfidence, verificationNotes) {
+function runRouteNode(item, extractedFields, fieldConfidence, overallConfidence, verificationNotes) {
   const timestamp = new Date().toISOString();
-  const CONFIDENCE_THRESHOLD = 0.75;
+  const CONFIDENCE_THRESHOLD = parseFloat(process.env.CONFIDENCE_THRESHOLD || "0.75");
 
   const hasName = Boolean(extractedFields.contactName && extractedFields.contactName.trim().length > 0);
   const hasEmail = Boolean(extractedFields.contactEmail && extractedFields.contactEmail.trim().length > 0);
@@ -267,7 +246,6 @@ function processRoute(item, extractedFields, fieldConfidence, overallConfidence,
     routingReason = `Auto-committing to CRM because required fields are present and overallConfidence (${overallConfidence.toFixed(2)}) >= threshold (${CONFIDENCE_THRESHOLD}).`;
   }
 
-  // Side-effect function execution
   if (decision === "auto_commit") {
     db.prepare(`
       INSERT OR REPLACE INTO crm_contacts (id, email_id, contact_name, contact_email, role_of_interest, source, next_action, overall_confidence)
@@ -315,56 +293,71 @@ function processRoute(item, extractedFields, fieldConfidence, overallConfidence,
   };
 }
 
-const results = [];
+async function main() {
+  const emailsPath = path.join(__dirname, '..', 'data', 'emails.json');
+  const emails = JSON.parse(fs.readFileSync(emailsPath, 'utf-8'));
 
-for (const item of emails) {
-  console.log(`\n----------------------------------------`);
-  console.log(`Processing Agent Execution for ${item.id}...`);
+  const fastLlm = getLLM("fast");
+  const accurateLlm = getLLM("accurate");
 
-  // Node 1: extract
-  const ext = processExtract(item);
-  // Node 2: verify
-  const ver = processVerify(item, ext.state.extractedFields, ext.state.fieldConfidence);
-  // Node 3: route
-  const rot = processRoute(item, ext.state.extractedFields, ext.state.fieldConfidence, ver.state.overallConfidence, ver.state.verificationNotes);
+  const results = [];
 
-  const trajectory = [ext.event, ver.event, rot.event];
+  for (let i = 0; i < emails.length; i++) {
+    const item = emails[i];
+    console.log(`\n----------------------------------------`);
+    console.log(`[${i + 1}/${emails.length}] Processing Agent Execution for ${item.id} via Live LLM API...`);
 
-  // Save trajectory loudly to /trajectories/{emailId}.json AND SQLite DB
-  saveTrajectoryLoud(item.id, trajectory);
+    const ext = await runExtractNode(item, fastLlm);
+    if (googleKey) await sleep(1000);
 
-  results.push({
-    emailId: item.id,
-    rawText: item.rawText,
-    extractedFields: ext.state.extractedFields,
-    fieldConfidence: ext.state.fieldConfidence,
-    overallConfidence: ver.state.overallConfidence,
-    verificationNotes: ver.state.verificationNotes,
-    decision: rot.state.decision,
-    trajectory,
-    timestamp: new Date().toISOString()
-  });
+    const ver = await runVerifyNode(item, ext.state.extractedFields, ext.state.fieldConfidence, accurateLlm);
+    const rot = runRouteNode(item, ext.state.extractedFields, ext.state.fieldConfidence, ver.state.overallConfidence, ver.state.verificationNotes);
 
-  console.log(`  Result: DECISION=${rot.state.decision.toUpperCase()} | overallConfidence=${ver.state.overallConfidence}`);
+    const trajectory = [ext.event, ver.event, rot.event];
+    saveTrajectoryLoud(item.id, trajectory);
+
+    results.push({
+      emailId: item.id,
+      rawText: item.rawText,
+      extractedFields: ext.state.extractedFields,
+      fieldConfidence: ext.state.fieldConfidence,
+      overallConfidence: ver.state.overallConfidence,
+      verificationNotes: ver.state.verificationNotes,
+      decision: rot.state.decision,
+      trajectory,
+      timestamp: new Date().toISOString()
+    });
+
+    console.log(`  Result: DECISION=${rot.state.decision.toUpperCase()} | overallConfidence=${ver.state.overallConfidence}`);
+
+    if (i < emails.length - 1 && googleKey) {
+      await sleep(1000);
+    }
+  }
+
+  const resultsDir = path.join(__dirname, '..', 'results');
+  if (!fs.existsSync(resultsDir)) {
+    fs.mkdirSync(resultsDir, { recursive: true });
+  }
+
+  const outputPath = path.join(resultsDir, 'agent_raw.json');
+  fs.writeFileSync(outputPath, JSON.stringify(results, null, 2), 'utf-8');
+
+  const contactsCount = db.prepare("SELECT COUNT(*) as count FROM crm_contacts").get().count;
+  const escalationsCount = db.prepare("SELECT COUNT(*) as count FROM escalation_queue").get().count;
+
+  console.log(`\n========================================`);
+  console.log(`✓ Completed Live Agent Execution across all ${results.length} cases.`);
+  console.log(`✓ Trajectory files saved to /trajectories/{emailId}.json.`);
+  console.log(`✓ Raw aggregate output saved to ${outputPath}.`);
+  console.log(`✓ CRM Contacts auto-committed in DB: ${contactsCount}`);
+  console.log(`✓ Escalated items queued in DB: ${escalationsCount}`);
+  console.log(`========================================\n`);
+
+  db.close();
 }
 
-const resultsDir = path.join(__dirname, '..', 'results');
-if (!fs.existsSync(resultsDir)) {
-  fs.mkdirSync(resultsDir, { recursive: true });
-}
-
-const outputPath = path.join(resultsDir, 'agent_raw.json');
-fs.writeFileSync(outputPath, JSON.stringify(results, null, 2), 'utf-8');
-
-const contactsCount = db.prepare("SELECT COUNT(*) as count FROM crm_contacts").get().count;
-const escalationsCount = db.prepare("SELECT COUNT(*) as count FROM escalation_queue").get().count;
-
-console.log(`\n========================================`);
-console.log(`✓ Completed Agent Execution across all ${results.length} cases.`);
-console.log(`✓ Trajectory files saved to /trajectories/{emailId}.json.`);
-console.log(`✓ Raw aggregate output saved to ${outputPath}.`);
-console.log(`✓ CRM Contacts auto-committed in DB: ${contactsCount}`);
-console.log(`✓ Escalated items queued in DB: ${escalationsCount}`);
-console.log(`========================================\n`);
-
-db.close();
+main().catch(err => {
+  console.error("Agent run failed:", err);
+  process.exit(1);
+});
