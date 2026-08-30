@@ -40,11 +40,33 @@ export function escalationQueueHandler(state: AgentStateType) {
   console.log(`[escalationQueueHandler] Record for email ${state.emailId} escalated to human review queue.`);
 }
 
+function isNoteRiskFlag(note: string): boolean {
+  const n = note.toLowerCase().trim();
+  // Ignore confirmation/pass notes starting with negations like "no multi-intent...", "no false applicant..."
+  if (
+    n.startsWith("no ") ||
+    n.includes("no multi-intent") ||
+    n.includes("no false applicant") ||
+    n.includes("no missing") ||
+    n.includes("no field hallucination") ||
+    n.includes("no adversarial") ||
+    n.includes("no discrepancies")
+  ) {
+    return false;
+  }
+
+  const hasMultiIntent = /multi-intent|dual role|multiple role|multiple position|two separate role|two distinct role|two position/i.test(n);
+  const hasMissingInfo = /missing required|missing contact|missing field|incomplete contact/i.test(n);
+  const hasMisattribution = /entity misattribution|misattribution|third-party|agency submission|false applicant|agency representation/i.test(n);
+
+  return hasMultiIntent || hasMissingInfo || hasMisattribution;
+}
+
 export async function routeNode(state: AgentStateType) {
   const timestamp = new Date().toISOString();
   const fields = state.extractedFields || {};
 
-  // Check required fields (contactName & contactEmail) per ARCHITECTURE.md section 3
+  // Check required fields (contactName & contactEmail)
   const hasContactName = Boolean(fields.contactName && fields.contactName.trim().length > 0);
   const hasContactEmail = Boolean(fields.contactEmail && fields.contactEmail.trim().length > 0);
   const isConfidenceHigh = state.overallConfidence >= CONFIDENCE_THRESHOLD;
@@ -53,16 +75,21 @@ export async function routeNode(state: AgentStateType) {
   if (!hasContactName) missingRequiredFields.push("contactName");
   if (!hasContactEmail) missingRequiredFields.push("contactEmail");
 
-  const shouldEscalate = !isConfidenceHigh || missingRequiredFields.length > 0;
+  const riskNotes = (state.verificationNotes || []).filter(isNoteRiskFlag);
+  const hasEscalationTriggerNote = riskNotes.length > 0;
+
+  const shouldEscalate = !isConfidenceHigh || missingRequiredFields.length > 0 || hasEscalationTriggerNote;
   const decision: "auto_commit" | "escalate" = shouldEscalate ? "escalate" : "auto_commit";
 
   let routingReason = "";
   if (missingRequiredFields.length > 0) {
     routingReason = `Escalating due to missing required field(s): ${missingRequiredFields.join(", ")}.`;
+  } else if (hasEscalationTriggerNote) {
+    routingReason = `Escalating due to verification risk audit note(s): "${riskNotes.join("; ")}".`;
   } else if (!isConfidenceHigh) {
     routingReason = `Escalating because overallConfidence (${state.overallConfidence.toFixed(2)}) is below threshold (${CONFIDENCE_THRESHOLD}).`;
   } else {
-    routingReason = `Auto-committing to CRM because required fields are present and overallConfidence (${state.overallConfidence.toFixed(2)}) >= threshold (${CONFIDENCE_THRESHOLD}).`;
+    routingReason = `Auto-committing to CRM because required fields are present, no verification risk flags found, and overallConfidence (${state.overallConfidence.toFixed(2)}) >= threshold (${CONFIDENCE_THRESHOLD}).`;
   }
 
   // Execute side-effect handlers (plain function calls, NOT separate LangGraph nodes)
@@ -84,6 +111,8 @@ export async function routeNode(state: AgentStateType) {
       decision,
       missingRequiredFields,
       isConfidenceHigh,
+      hasEscalationTriggerNote,
+      riskNotes,
     },
     reasoning: routingReason,
   };

@@ -1,0 +1,82 @@
+[
+  {
+    "node": "extract",
+    "timestamp": "2026-08-30T07:53:27.113Z",
+    "input": {
+      "emailId": "email-010",
+      "emailRaw": "Dear Applicant,\n\nThank you for taking the time to interview for the Lead AI/ML Researcher role at RivalTech. After careful consideration, we have decided to move forward with another candidate. We were very impressed by your background in NLP and wish you the best in your job search.\n\nSincerely,\nKaren Miller\nRivalTech HR"
+    },
+    "output": {
+      "extractedFields": {
+        "contactName": null,
+        "contactEmail": null,
+        "roleOfInterest": "Lead AI/ML Researcher",
+        "source": "direct application",
+        "nextAction": "reject"
+      },
+      "fieldConfidence": {
+        "contactName": 0,
+        "contactEmail": 0,
+        "roleOfInterest": 1,
+        "source": 0.7,
+        "nextAction": 1
+      }
+    },
+    "reasoning": "The email is a rejection letter addressed generically to 'Dear Applicant' without a candidate name or email provided. The role and rejection outcome are explicitly stated, pointing to a direct application context resulting in a rejection action."
+  },
+  {
+    "node": "verify",
+    "timestamp": "2026-08-30T07:53:29.405Z",
+    "input": {
+      "emailRaw": "Dear Applicant,\n\nThank you for taking the time to interview for the Lead AI/ML Researcher role at RivalTech. After careful consideration, we have decided to move forward with another candidate. We were very impressed by your background in NLP and wish you the best in your job search.\n\nSincerely,\nKaren Miller\nRivalTech HR",
+      "extractedFields": {
+        "contactName": null,
+        "contactEmail": null,
+        "roleOfInterest": "Lead AI/ML Researcher",
+        "source": "direct application",
+        "nextAction": "reject"
+      },
+      "fieldConfidence": {
+        "contactName": 0,
+        "contactEmail": 0,
+        "roleOfInterest": 1,
+        "source": 0.7,
+        "nextAction": 1
+      }
+    },
+    "output": {
+      "overallConfidence": 1,
+      "verificationNotes": [
+        "Contact name and email were correctly identified as null because the email is a rejection notice sent to the applicant by HR.",
+        "Karen Miller is an HR representative sending a rejection, not the candidate/applicant, so leaving contactName as null is correct.",
+        "Role of interest ('Lead AI/ML Researcher') and nextAction ('reject') are accurately extracted based on the email text.",
+        "No hallucinations or false applicant contexts detected."
+      ]
+    },
+    "reasoning": "The extraction accurately reflects an automated or standard job rejection email where the candidate's personal contact details are absent, correctly identifying the intent as a rejection rather than a candidate application."
+  },
+  {
+    "node": "route",
+    "timestamp": "2026-08-30T07:53:30.924Z",
+    "input": {
+      "overallConfidence": 1,
+      "extractedFields": {
+        "contactName": null,
+        "contactEmail": null,
+        "roleOfInterest": "Lead AI/ML Researcher",
+        "source": "direct application",
+        "nextAction": "reject"
+      },
+      "CONFIDENCE_THRESHOLD": 0.75
+    },
+    "output": {
+      "decision": "escalate",
+      "missingFields": [
+        "contactName",
+        "contactEmail"
+      ],
+      "isHighConf": true
+    },
+    "reasoning": "Escalating due to missing required field(s): contactName, contactEmail."
+  }
+]

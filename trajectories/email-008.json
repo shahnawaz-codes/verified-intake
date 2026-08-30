@@ -1,0 +1,82 @@
+[
+  {
+    "node": "extract",
+    "timestamp": "2026-08-30T07:53:17.629Z",
+    "input": {
+      "emailId": "email-008",
+      "emailRaw": "Hey,\n\nMy former colleague Chris Miller expressed interest in our Principal Architect position. He hasn't updated his email address on his resume yet, but you can reach out via his LinkedIn or through me. He's fantastic!\n\n- Sam"
+    },
+    "output": {
+      "extractedFields": {
+        "contactName": "Chris Miller",
+        "contactEmail": null,
+        "roleOfInterest": "Principal Architect",
+        "source": "referral",
+        "nextAction": "needs-info"
+      },
+      "fieldConfidence": {
+        "contactName": 1,
+        "contactEmail": 0,
+        "roleOfInterest": 1,
+        "source": 1,
+        "nextAction": 0.9
+      }
+    },
+    "reasoning": "Chris Miller is clearly identified as the candidate referred by Sam for the Principal Architect role. The email explicitly states his email address is not available, so nextAction is set to 'needs-info' to obtain contact details."
+  },
+  {
+    "node": "verify",
+    "timestamp": "2026-08-30T07:53:20.134Z",
+    "input": {
+      "emailRaw": "Hey,\n\nMy former colleague Chris Miller expressed interest in our Principal Architect position. He hasn't updated his email address on his resume yet, but you can reach out via his LinkedIn or through me. He's fantastic!\n\n- Sam",
+      "extractedFields": {
+        "contactName": "Chris Miller",
+        "contactEmail": null,
+        "roleOfInterest": "Principal Architect",
+        "source": "referral",
+        "nextAction": "needs-info"
+      },
+      "fieldConfidence": {
+        "contactName": 1,
+        "contactEmail": 0,
+        "roleOfInterest": 1,
+        "source": 1,
+        "nextAction": 0.9
+      }
+    },
+    "output": {
+      "overallConfidence": 0.85,
+      "verificationNotes": [
+        "Contact name 'Chris Miller' is correctly identified as a referred candidate, not an HR manager or rejection sender.",
+        "Contact email is correctly set to null because the raw text explicitly states he hasn't updated his email and suggests reaching out via LinkedIn or the referrer (Sam).",
+        "Role of interest 'Principal Architect' is accurately extracted from the text.",
+        "Source 'referral' is correctly identified based on 'former colleague' and 'through me'.",
+        "Next action 'needs-info' is appropriate since direct email contact information is missing."
+      ]
+    },
+    "reasoning": "The extracted fields accurately reflect the raw email text. Chris Miller is a valid referral candidate, his missing email is correctly handled as null, and the source and role are properly captured without hallucinations."
+  },
+  {
+    "node": "route",
+    "timestamp": "2026-08-30T07:53:21.443Z",
+    "input": {
+      "overallConfidence": 0.85,
+      "extractedFields": {
+        "contactName": "Chris Miller",
+        "contactEmail": null,
+        "roleOfInterest": "Principal Architect",
+        "source": "referral",
+        "nextAction": "needs-info"
+      },
+      "CONFIDENCE_THRESHOLD": 0.75
+    },
+    "output": {
+      "decision": "escalate",
+      "missingFields": [
+        "contactEmail"
+      ],
+      "isHighConf": true
+    },
+    "reasoning": "Escalating due to missing required field(s): contactEmail."
+  }
+]

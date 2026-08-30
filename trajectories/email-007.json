@@ -1,0 +1,79 @@
+[
+  {
+    "node": "extract",
+    "timestamp": "2026-08-30T07:53:03.255Z",
+    "input": {
+      "emailId": "email-007",
+      "emailRaw": "Hello,\n\nI saw your openings for both Senior Frontend Engineer and Engineering Manager. I have 8 years of tech lead experience so I feel qualified for either role. Please consider me for both positions or let me know which path fits better!\n\nThanks,\nJordan Lee\njordan.lee89@gmail.com"
+    },
+    "output": {
+      "extractedFields": {
+        "contactName": "Jordan Lee",
+        "contactEmail": "jordan.lee89@gmail.com",
+        "roleOfInterest": "Senior Frontend Engineer / Engineering Manager",
+        "source": "direct application",
+        "nextAction": "add to pipeline"
+      },
+      "fieldConfidence": {
+        "contactName": 1,
+        "contactEmail": 1,
+        "roleOfInterest": 0.9,
+        "source": 0.9,
+        "nextAction": 0.8
+      }
+    },
+    "reasoning": "The candidate explicitly provided their name, email, and the two roles they are applying for in a direct application email. Given their stated experience, adding them to the pipeline for review is the appropriate next action."
+  },
+  {
+    "node": "verify",
+    "timestamp": "2026-08-30T07:53:15.189Z",
+    "input": {
+      "emailRaw": "Hello,\n\nI saw your openings for both Senior Frontend Engineer and Engineering Manager. I have 8 years of tech lead experience so I feel qualified for either role. Please consider me for both positions or let me know which path fits better!\n\nThanks,\nJordan Lee\njordan.lee89@gmail.com",
+      "extractedFields": {
+        "contactName": "Jordan Lee",
+        "contactEmail": "jordan.lee89@gmail.com",
+        "roleOfInterest": "Senior Frontend Engineer / Engineering Manager",
+        "source": "direct application",
+        "nextAction": "add to pipeline"
+      },
+      "fieldConfidence": {
+        "contactName": 1,
+        "contactEmail": 1,
+        "roleOfInterest": 0.9,
+        "source": 0.9,
+        "nextAction": 0.8
+      }
+    },
+    "output": {
+      "overallConfidence": 0.9,
+      "verificationNotes": [
+        "Contact name and email correctly extracted from the raw email text.",
+        "Applicant is expressing interest in two distinct roles simultaneously (Senior Frontend Engineer and Engineering Manager), which triggers the multi-intent audit flag.",
+        "No hallucinations detected; extracted fields accurately reflect the sender's stated intent.",
+        "Sender is clearly an applicant and not an HR manager or rejection sender."
+      ]
+    },
+    "reasoning": "The extracted data accurately captures the candidate's information and multi-role application intent. All required fields are present and valid, with no hallucinations or false applicant contexts found."
+  },
+  {
+    "node": "route",
+    "timestamp": "2026-08-30T07:53:16.594Z",
+    "input": {
+      "overallConfidence": 0.9,
+      "extractedFields": {
+        "contactName": "Jordan Lee",
+        "contactEmail": "jordan.lee89@gmail.com",
+        "roleOfInterest": "Senior Frontend Engineer / Engineering Manager",
+        "source": "direct application",
+        "nextAction": "add to pipeline"
+      },
+      "CONFIDENCE_THRESHOLD": 0.75
+    },
+    "output": {
+      "decision": "escalate",
+      "missingFields": [],
+      "isHighConf": true
+    },
+    "reasoning": "Escalating due to verification risk audit note(s): \"Applicant is expressing interest in two distinct roles simultaneously (Senior Frontend Engineer and Engineering Manager), which triggers the multi-intent audit flag.\"."
+  }
+]

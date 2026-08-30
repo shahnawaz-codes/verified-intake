@@ -73,7 +73,7 @@
       "roleOfInterest": "Engineering Manager",
       "source": "recruiter outreach",
       "nextAction": "schedule call",
-      "shouldEscalate": false
+      "shouldEscalate": true
     },
     "tags": ["clean", "agency-submission"]
   },

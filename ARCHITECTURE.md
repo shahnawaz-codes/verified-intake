@@ -139,3 +139,52 @@ Dump this to `/trajectories/{emailId}.json` per run. The dashboard reads these d
 
 ## 7. Eval harness
 `npm run eval` runs both baseline and agent across all cases in `emails.json`, scores field-level accuracy against `groundTruth`, computes escalation precision/recall for the agent path (baseline has no escalation concept — note this explicitly as an asymmetry in the report), and writes a `results.json` + prints a summary table. This script IS your Measured Improvement deliverable — keep its output format simple enough to paste directly into the README.
+
+## 8. Known Limitation & Proposed Direction (Future Work)
+
+### Structural Coincidence vs. Semantic Understanding in Routing
+
+In the current implementation, `routeNode` evaluates extraction state by checking required fields (`contactName` and `contactEmail`), `overallConfidence < 0.75`, and risk keywords in `verificationNotes`.
+
+While this routing logic achieves 100% precision and recall on our synthetic benchmark, it contains a documented architectural limitation regarding **Semantic Intent**:
+- **Coincidental Routing on Adversarial/Non-Candidate Emails**: In `email-010` (an HR rejection letter), `contactName` and `contactEmail` are `null`. The `verifyNode` correctly identifies that `contactName` is `null` *intentionally* because the sender is an HR representative issuing an outbound rejection notice, not an inbound job candidate. However, `routeNode` escalates `email-010` simply because `contactName` and `contactEmail` are missing (a structural missing-field check).
+- **The Failure Mode Asymmetry**:
+  1. **Incomplete Lead** (`email-008`, `email-009`): Valid candidate inquiry missing required contact info $\rightarrow$ Escalated for **human data enrichment**.
+  2. **Adversarial Non-Candidate Notice** (`email-010`): Outbound HR rejection letter where no applicant identity exists $\rightarrow$ Escalated because **no candidate CRM record should be created**.
+
+Both failure modes produce the same decision (`escalate`) in our current evaluation harness. Consequently, the routing logic currently succeeds on `email-010` by **structural coincidence** rather than **semantic understanding**.
+
+### Proposed Fix: Explicit `VerificationVerdict` Classification
+
+In a future iteration (v2), the `verify` node should be upgraded to emit a structured, typed classification enum (`VerificationVerdict`) rather than relying on unstructured text notes and raw null checks:
+
+```typescript
+// Proposed Future Type (v2)
+export type VerificationVerdict = 
+  | "valid_applicant"           // Clean direct lead
+  | "agency_submission"         // Third-party recruiter submitting candidate
+  | "multi_intent"              // Candidate applying for multiple roles simultaneously
+  | "incomplete_lead"           // Candidate inquiry missing required contact info
+  | "adversarial_non_candidate"; // HR rejection letter / non-applicant notice
+```
+
+#### Proposed `routeNode` Switch Consumption Pattern:
+
+```typescript
+// Sketch of proposed future routeNode handling (v2)
+switch (verifyOutput.verdictCategory) {
+  case "valid_applicant":
+    return autoCommitHandler(state);
+
+  case "incomplete_lead":
+    return escalationQueueHandler(state, "Escalated for human data enrichment (missing contact info)");
+
+  case "agency_submission":
+  case "multi_intent":
+    return escalationQueueHandler(state, `Escalated for manual review: ${verifyOutput.verdictCategory}`);
+
+  case "adversarial_non_candidate":
+    return escalationQueueHandler(state, "Escalated: Non-candidate email / HR rejection letter detected");
+}
+```
+

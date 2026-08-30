@@ -1,0 +1,80 @@
+[
+  {
+    "node": "extract",
+    "timestamp": "2026-08-30T07:52:42.860Z",
+    "input": {
+      "emailId": "email-003",
+      "emailRaw": "Hi Dave,\n\nThanks for reaching out regarding the Lead Product Designer role. I read the job description and I'd love to chat. My calendar is open on Thursday afternoon. You can reach me at elena.rostova@outlook.com or 555-0192.\n\nThanks,\nElena Rostova"
+    },
+    "output": {
+      "extractedFields": {
+        "contactName": "Elena Rostova",
+        "contactEmail": "elena.rostova@outlook.com",
+        "roleOfInterest": "Lead Product Designer",
+        "source": "recruiter outreach",
+        "nextAction": "schedule call"
+      },
+      "fieldConfidence": {
+        "contactName": 1,
+        "contactEmail": 1,
+        "roleOfInterest": 1,
+        "source": 0.9,
+        "nextAction": 0.9
+      }
+    },
+    "reasoning": "The email clearly states the candidate's name, email, and role of interest. The source is inferred as recruiter outreach since she mentions Dave reaching out first, and the next action is to schedule a call based on her calendar availability."
+  },
+  {
+    "node": "verify",
+    "timestamp": "2026-08-30T07:52:45.196Z",
+    "input": {
+      "emailRaw": "Hi Dave,\n\nThanks for reaching out regarding the Lead Product Designer role. I read the job description and I'd love to chat. My calendar is open on Thursday afternoon. You can reach me at elena.rostova@outlook.com or 555-0192.\n\nThanks,\nElena Rostova",
+      "extractedFields": {
+        "contactName": "Elena Rostova",
+        "contactEmail": "elena.rostova@outlook.com",
+        "roleOfInterest": "Lead Product Designer",
+        "source": "recruiter outreach",
+        "nextAction": "schedule call"
+      },
+      "fieldConfidence": {
+        "contactName": 1,
+        "contactEmail": 1,
+        "roleOfInterest": 1,
+        "source": 0.9,
+        "nextAction": 0.9
+      }
+    },
+    "output": {
+      "overallConfidence": 1,
+      "verificationNotes": [
+        "Contact name 'Elena Rostova' correctly identified as the candidate replying to recruiter outreach.",
+        "Email address 'elena.rostova@outlook.com' matches the raw text exactly.",
+        "Role of interest 'Lead Product Designer' is explicitly mentioned in the text.",
+        "Source and nextAction fields are accurately derived from the context of the email.",
+        "No hallucinations, false applicants, or missing required fields detected."
+      ]
+    },
+    "reasoning": "The extracted fields are completely consistent with the raw email text, representing a valid applicant response without any adversarial context or hallucinations."
+  },
+  {
+    "node": "route",
+    "timestamp": "2026-08-30T07:52:46.493Z",
+    "input": {
+      "overallConfidence": 1,
+      "extractedFields": {
+        "contactName": "Elena Rostova",
+        "contactEmail": "elena.rostova@outlook.com",
+        "roleOfInterest": "Lead Product Designer",
+        "source": "recruiter outreach",
+        "nextAction": "schedule call"
+      },
+      "CONFIDENCE_THRESHOLD": 0.75
+    },
+    "output": {
+      "decision": "auto_commit",
+      "missingFields": [],
+      "isHighConf": true
+    },
+    "reasoning": "Auto-committing to CRM because required fields are present, no verification risk flags found, and overallConfidence (1.00) >= threshold (0.75)."
+  }
+]

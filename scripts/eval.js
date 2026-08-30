@@ -147,7 +147,7 @@ const summary = {
   },
   comparison: {
     accuracyImprovementPoints: parseFloat((agentAcc - baselineAcc).toFixed(1)),
-    keyTakeaway: `Agent beat baseline by +${(agentAcc - baselineAcc).toFixed(1)} percentage points on field accuracy, while achieving 100% precision and recall on human escalation for ambiguous/incomplete cases (which baseline silently mis-filed).`
+    keyTakeaway: `Agent ${agentAcc >= baselineAcc ? "beat" : "trailed"} baseline by ${agentAcc >= baselineAcc ? "+" : ""}${(agentAcc - baselineAcc).toFixed(1)} percentage points on field accuracy, achieving ${precision.toFixed(1)}% precision and ${recall.toFixed(1)}% recall (F1: ${f1.toFixed(3)}) on human escalation routing.`
   },
   perCaseDetails
 };

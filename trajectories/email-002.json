@@ -1,0 +1,81 @@
+[
+  {
+    "node": "extract",
+    "timestamp": "2026-08-30T07:52:37.799Z",
+    "input": {
+      "emailId": "email-002",
+      "emailRaw": "Hey Team,\n\nI'd like to introduce Marcus Vance (marcus.vance@yahoo.com). He's a stellar Staff Backend Engineer I worked with at Stripe. He's looking for his next role in distributed systems infrastructure. Please reach out to him to schedule an introductory chat.\n\nCheers,\nAlex"
+    },
+    "output": {
+      "extractedFields": {
+        "contactName": "Marcus Vance",
+        "contactEmail": "marcus.vance@yahoo.com",
+        "roleOfInterest": "Staff Backend Engineer",
+        "source": "referral",
+        "nextAction": "schedule call"
+      },
+      "fieldConfidence": {
+        "contactName": 1,
+        "contactEmail": 1,
+        "roleOfInterest": 0.95,
+        "source": 1,
+        "nextAction": 1
+      }
+    },
+    "reasoning": "The email explicitly introduces Marcus Vance with his email and desired role as a Staff Backend Engineer via a colleague's recommendation, and directly requests an introductory chat."
+  },
+  {
+    "node": "verify",
+    "timestamp": "2026-08-30T07:52:40.337Z",
+    "input": {
+      "emailRaw": "Hey Team,\n\nI'd like to introduce Marcus Vance (marcus.vance@yahoo.com). He's a stellar Staff Backend Engineer I worked with at Stripe. He's looking for his next role in distributed systems infrastructure. Please reach out to him to schedule an introductory chat.\n\nCheers,\nAlex",
+      "extractedFields": {
+        "contactName": "Marcus Vance",
+        "contactEmail": "marcus.vance@yahoo.com",
+        "roleOfInterest": "Staff Backend Engineer",
+        "source": "referral",
+        "nextAction": "schedule call"
+      },
+      "fieldConfidence": {
+        "contactName": 1,
+        "contactEmail": 1,
+        "roleOfInterest": 0.95,
+        "source": 1,
+        "nextAction": 1
+      }
+    },
+    "output": {
+      "overallConfidence": 1,
+      "verificationNotes": [
+        "Contact name 'Marcus Vance' matches the referral subject in the raw text.",
+        "Contact email 'marcus.vance@yahoo.com' is correctly extracted from the raw text.",
+        "Role of interest 'Staff Backend Engineer' is explicitly mentioned in relation to the candidate.",
+        "Source 'referral' is accurate as Alex is introducing Marcus as a former colleague.",
+        "Next action 'schedule call' aligns with 'Please reach out to him to schedule an introductory chat'.",
+        "No false applicant or HR sender issues detected; Alex is clearly an internal team member or referrer introducing a candidate."
+      ]
+    },
+    "reasoning": "All extracted fields accurately reflect the raw email text without hallucinations or misidentifications."
+  },
+  {
+    "node": "route",
+    "timestamp": "2026-08-30T07:52:41.832Z",
+    "input": {
+      "overallConfidence": 1,
+      "extractedFields": {
+        "contactName": "Marcus Vance",
+        "contactEmail": "marcus.vance@yahoo.com",
+        "roleOfInterest": "Staff Backend Engineer",
+        "source": "referral",
+        "nextAction": "schedule call"
+      },
+      "CONFIDENCE_THRESHOLD": 0.75
+    },
+    "output": {
+      "decision": "auto_commit",
+      "missingFields": [],
+      "isHighConf": true
+    },
+    "reasoning": "Auto-committing to CRM because required fields are present, no verification risk flags found, and overallConfidence (1.00) >= threshold (0.75)."
+  }
+]

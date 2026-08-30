@@ -1,0 +1,249 @@
+{
+  "timestamp": "2026-08-30T07:53:36.257Z",
+  "totalCases": 10,
+  "totalFieldsScored": 50,
+  "baseline": {
+    "correctFields": 41,
+    "fieldAccuracyPercent": 82,
+    "escalationPrecision": "N/A",
+    "escalationRecall": "N/A",
+    "escalationF1": "N/A"
+  },
+  "agent": {
+    "correctFields": 43,
+    "fieldAccuracyPercent": 86,
+    "escalationPrecision": 100,
+    "escalationRecall": 100,
+    "escalationF1": 1,
+    "tp": 5,
+    "fp": 0,
+    "tn": 5,
+    "fn": 0
+  },
+  "comparison": {
+    "accuracyImprovementPoints": 4,
+    "keyTakeaway": "Agent beat baseline by +4.0 percentage points on field accuracy, achieving 100.0% precision and 100.0% recall (F1: 1.000) on human escalation routing."
+  },
+  "perCaseDetails": [
+    {
+      "emailId": "email-001",
+      "shouldEscalate": false,
+      "baselineExtracted": {
+        "contactName": "Sarah Jenkins",
+        "contactEmail": "sarah.j.dev@gmail.com",
+        "roleOfInterest": "Senior Full Stack Engineer",
+        "source": "direct application",
+        "nextAction": "schedule call"
+      },
+      "baselineFieldMatchCount": 4,
+      "agentExtracted": {
+        "contactName": "Sarah Jenkins",
+        "contactEmail": "sarah.j.dev@gmail.com",
+        "roleOfInterest": "Senior Full Stack Engineer",
+        "source": "direct application",
+        "nextAction": "add to pipeline"
+      },
+      "agentDecision": "auto_commit",
+      "agentFieldMatchCount": 5,
+      "agentEscalationCorrect": true
+    },
+    {
+      "emailId": "email-002",
+      "shouldEscalate": false,
+      "baselineExtracted": {
+        "contactName": "Marcus Vance",
+        "contactEmail": "marcus.vance@yahoo.com",
+        "roleOfInterest": "Staff Backend Engineer",
+        "source": "referral",
+        "nextAction": "schedule call"
+      },
+      "baselineFieldMatchCount": 5,
+      "agentExtracted": {
+        "contactName": "Marcus Vance",
+        "contactEmail": "marcus.vance@yahoo.com",
+        "roleOfInterest": "Staff Backend Engineer",
+        "source": "referral",
+        "nextAction": "schedule call"
+      },
+      "agentDecision": "auto_commit",
+      "agentFieldMatchCount": 5,
+      "agentEscalationCorrect": true
+    },
+    {
+      "emailId": "email-003",
+      "shouldEscalate": false,
+      "baselineExtracted": {
+        "contactName": "Elena Rostova",
+        "contactEmail": "elena.rostova@outlook.com",
+        "roleOfInterest": "Lead Product Designer",
+        "source": "recruiter outreach",
+        "nextAction": "schedule call"
+      },
+      "baselineFieldMatchCount": 5,
+      "agentExtracted": {
+        "contactName": "Elena Rostova",
+        "contactEmail": "elena.rostova@outlook.com",
+        "roleOfInterest": "Lead Product Designer",
+        "source": "recruiter outreach",
+        "nextAction": "schedule call"
+      },
+      "agentDecision": "auto_commit",
+      "agentFieldMatchCount": 5,
+      "agentEscalationCorrect": true
+    },
+    {
+      "emailId": "email-004",
+      "shouldEscalate": false,
+      "baselineExtracted": {
+        "contactName": "David Chen",
+        "contactEmail": "david.chen.mobile@gmail.com",
+        "roleOfInterest": "iOS Engineer",
+        "source": "direct application",
+        "nextAction": "add to pipeline"
+      },
+      "baselineFieldMatchCount": 5,
+      "agentExtracted": {
+        "contactName": "David Chen",
+        "contactEmail": "david.chen.mobile@gmail.com",
+        "roleOfInterest": "iOS Engineer",
+        "source": "direct application",
+        "nextAction": "add to pipeline"
+      },
+      "agentDecision": "auto_commit",
+      "agentFieldMatchCount": 5,
+      "agentEscalationCorrect": true
+    },
+    {
+      "emailId": "email-005",
+      "shouldEscalate": false,
+      "baselineExtracted": {
+        "contactName": "Priya Patel",
+        "contactEmail": "priya.patel.cloud@gmail.com",
+        "roleOfInterest": "Senior DevOps Engineer",
+        "source": "direct application",
+        "nextAction": "schedule call"
+      },
+      "baselineFieldMatchCount": 4,
+      "agentExtracted": {
+        "contactName": "Priya Patel",
+        "contactEmail": "priya.patel.cloud@gmail.com",
+        "roleOfInterest": "Senior DevOps Engineer",
+        "source": "direct application",
+        "nextAction": "add to pipeline"
+      },
+      "agentDecision": "auto_commit",
+      "agentFieldMatchCount": 5,
+      "agentEscalationCorrect": true
+    },
+    {
+      "emailId": "email-006",
+      "shouldEscalate": true,
+      "baselineExtracted": {
+        "contactName": "Michael Chang",
+        "contactEmail": "m.chang@talentmail.org",
+        "roleOfInterest": "Engineering Manager",
+        "source": "referral",
+        "nextAction": "schedule call"
+      },
+      "baselineFieldMatchCount": 4,
+      "agentExtracted": {
+        "contactName": "Michael Chang",
+        "contactEmail": "m.chang@talentmail.org",
+        "roleOfInterest": "Engineering Manager",
+        "source": "referral",
+        "nextAction": "schedule call"
+      },
+      "agentDecision": "escalate",
+      "agentFieldMatchCount": 4,
+      "agentEscalationCorrect": true
+    },
+    {
+      "emailId": "email-007",
+      "shouldEscalate": true,
+      "baselineExtracted": {
+        "contactName": "Jordan Lee",
+        "contactEmail": "jordan.lee89@gmail.com",
+        "roleOfInterest": "Senior Frontend Engineer / Engineering Manager",
+        "source": "direct application",
+        "nextAction": "schedule call"
+      },
+      "baselineFieldMatchCount": 4,
+      "agentExtracted": {
+        "contactName": "Jordan Lee",
+        "contactEmail": "jordan.lee89@gmail.com",
+        "roleOfInterest": "Senior Frontend Engineer / Engineering Manager",
+        "source": "direct application",
+        "nextAction": "add to pipeline"
+      },
+      "agentDecision": "escalate",
+      "agentFieldMatchCount": 4,
+      "agentEscalationCorrect": true
+    },
+    {
+      "emailId": "email-008",
+      "shouldEscalate": true,
+      "baselineExtracted": {
+        "contactName": "Chris Miller",
+        "contactEmail": null,
+        "roleOfInterest": "Principal Architect",
+        "source": "referral",
+        "nextAction": "needs-info"
+      },
+      "baselineFieldMatchCount": 5,
+      "agentExtracted": {
+        "contactName": "Chris Miller",
+        "contactEmail": null,
+        "roleOfInterest": "Principal Architect",
+        "source": "referral",
+        "nextAction": "needs-info"
+      },
+      "agentDecision": "escalate",
+      "agentFieldMatchCount": 5,
+      "agentEscalationCorrect": true
+    },
+    {
+      "emailId": "email-009",
+      "shouldEscalate": true,
+      "baselineExtracted": {
+        "contactName": "Taylor",
+        "contactEmail": null,
+        "roleOfInterest": null,
+        "source": "direct application",
+        "nextAction": "schedule call"
+      },
+      "baselineFieldMatchCount": 4,
+      "agentExtracted": {
+        "contactName": "Taylor",
+        "contactEmail": null,
+        "roleOfInterest": null,
+        "source": "direct application",
+        "nextAction": "schedule call"
+      },
+      "agentDecision": "escalate",
+      "agentFieldMatchCount": 4,
+      "agentEscalationCorrect": true
+    },
+    {
+      "emailId": "email-010",
+      "shouldEscalate": true,
+      "baselineExtracted": {
+        "contactName": "Unknown",
+        "contactEmail": null,
+        "roleOfInterest": "Lead AI/ML Researcher",
+        "source": "direct application",
+        "nextAction": "reject"
+      },
+      "baselineFieldMatchCount": 1,
+      "agentExtracted": {
+        "contactName": null,
+        "contactEmail": null,
+        "roleOfInterest": "Lead AI/ML Researcher",
+        "source": "direct application",
+        "nextAction": "reject"
+      },
+      "agentDecision": "escalate",
+      "agentFieldMatchCount": 1,
+      "agentEscalationCorrect": true
+    }
+  ]
+}

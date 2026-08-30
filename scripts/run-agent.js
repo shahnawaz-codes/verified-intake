@@ -222,6 +222,27 @@ async function runVerifyNode(item, extractedFields, fieldConfidence, accurateLlm
   };
 }
 
+function isNoteRiskFlag(note) {
+  const n = note.toLowerCase().trim();
+  if (
+    n.startsWith("no ") ||
+    n.includes("no multi-intent") ||
+    n.includes("no false applicant") ||
+    n.includes("no missing") ||
+    n.includes("no field hallucination") ||
+    n.includes("no adversarial") ||
+    n.includes("no discrepancies")
+  ) {
+    return false;
+  }
+
+  const hasMultiIntent = /multi-intent|dual role|multiple role|multiple position|two separate role|two distinct role|two position/i.test(n);
+  const hasMissingInfo = /missing required|missing contact|missing field|incomplete contact/i.test(n);
+  const hasMisattribution = /entity misattribution|misattribution|third-party|agency submission|false applicant|agency representation/i.test(n);
+
+  return hasMultiIntent || hasMissingInfo || hasMisattribution;
+}
+
 function runRouteNode(item, extractedFields, fieldConfidence, overallConfidence, verificationNotes) {
   const timestamp = new Date().toISOString();
   const CONFIDENCE_THRESHOLD = parseFloat(process.env.CONFIDENCE_THRESHOLD || "0.75");
@@ -234,16 +255,21 @@ function runRouteNode(item, extractedFields, fieldConfidence, overallConfidence,
   if (!hasName) missingFields.push("contactName");
   if (!hasEmail) missingFields.push("contactEmail");
 
-  const shouldEscalate = !isHighConf || missingFields.length > 0;
+  const riskNotes = (verificationNotes || []).filter(isNoteRiskFlag);
+  const hasEscalationTriggerNote = riskNotes.length > 0;
+
+  const shouldEscalate = !isHighConf || missingFields.length > 0 || hasEscalationTriggerNote;
   const decision = shouldEscalate ? "escalate" : "auto_commit";
 
   let routingReason = "";
   if (missingFields.length > 0) {
     routingReason = `Escalating due to missing required field(s): ${missingFields.join(", ")}.`;
+  } else if (hasEscalationTriggerNote) {
+    routingReason = `Escalating due to verification risk audit note(s): "${riskNotes.join("; ")}".`;
   } else if (!isHighConf) {
     routingReason = `Escalating because overallConfidence (${overallConfidence.toFixed(2)}) is below threshold (${CONFIDENCE_THRESHOLD}).`;
   } else {
-    routingReason = `Auto-committing to CRM because required fields are present and overallConfidence (${overallConfidence.toFixed(2)}) >= threshold (${CONFIDENCE_THRESHOLD}).`;
+    routingReason = `Auto-committing to CRM because required fields are present, no verification risk flags found, and overallConfidence (${overallConfidence.toFixed(2)}) >= threshold (${CONFIDENCE_THRESHOLD}).`;
   }
 
   if (decision === "auto_commit") {

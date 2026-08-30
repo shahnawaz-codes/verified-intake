@@ -1,0 +1,78 @@
+[
+  {
+    "node": "extract",
+    "timestamp": "2026-08-30T07:52:57.446Z",
+    "input": {
+      "emailId": "email-006",
+      "emailRaw": "Hi Recruiting Team,\n\nRepresenting Apex Talent, I am submitting Michael Chang (m.chang@talentmail.org) for your open Engineering Manager position. Michael has led teams of 12+ engineers at mid-size SaaS startups. Let me know if you would like to line up an interview.\n\nBest,\nMark Thompson\nApex Recruiting"
+    },
+    "output": {
+      "extractedFields": {
+        "contactName": "Michael Chang",
+        "contactEmail": "m.chang@talentmail.org",
+        "roleOfInterest": "Engineering Manager",
+        "source": "referral",
+        "nextAction": "schedule call"
+      },
+      "fieldConfidence": {
+        "contactName": 1,
+        "contactEmail": 1,
+        "roleOfInterest": 1,
+        "source": 0.9,
+        "nextAction": 0.9
+      }
+    },
+    "reasoning": "Candidate name and email were explicitly stated in the submission text along with the target role. Since an external agency is submitting the candidate, the source is categorized as a referral and the next action is to schedule an interview/call."
+  },
+  {
+    "node": "verify",
+    "timestamp": "2026-08-30T07:52:59.915Z",
+    "input": {
+      "emailRaw": "Hi Recruiting Team,\n\nRepresenting Apex Talent, I am submitting Michael Chang (m.chang@talentmail.org) for your open Engineering Manager position. Michael has led teams of 12+ engineers at mid-size SaaS startups. Let me know if you would like to line up an interview.\n\nBest,\nMark Thompson\nApex Recruiting",
+      "extractedFields": {
+        "contactName": "Michael Chang",
+        "contactEmail": "m.chang@talentmail.org",
+        "roleOfInterest": "Engineering Manager",
+        "source": "referral",
+        "nextAction": "schedule call"
+      },
+      "fieldConfidence": {
+        "contactName": 1,
+        "contactEmail": 1,
+        "roleOfInterest": 1,
+        "source": 0.9,
+        "nextAction": 0.9
+      }
+    },
+    "output": {
+      "overallConfidence": 0.2,
+      "verificationNotes": [
+        "False Applicant / Adversarial Context: The contact name and email extracted belong to Michael Chang, but the email was actually written and sent by Mark Thompson from Apex Recruiting. Michael Chang is a candidate being represented by an agency, not the person submitting the form or directly communicating.",
+        "Field Hallucinations: Extractor conflated the candidate's details with the primary contact/sender details.",
+        "Missing Required Fields: The actual sender/contact name should be Mark Thompson, and his email is missing from the extraction."
+      ]
+    },
+    "reasoning": "The extraction system failed the adversarial check by pulling the candidate's name and email instead of the actual sender's contact information. Mark Thompson is the recruiter representing Apex Talent, while Michael Chang is the candidate."
+  },
+  {
+    "node": "route",
+    "timestamp": "2026-08-30T07:53:02.223Z",
+    "input": {
+      "overallConfidence": 0.2,
+      "extractedFields": {
+        "contactName": "Michael Chang",
+        "contactEmail": "m.chang@talentmail.org",
+        "roleOfInterest": "Engineering Manager",
+        "source": "referral",
+        "nextAction": "schedule call"
+      },
+      "CONFIDENCE_THRESHOLD": 0.75
+    },
+    "output": {
+      "decision": "escalate",
+      "missingFields": [],
+      "isHighConf": false
+    },
+    "reasoning": "Escalating due to verification risk audit note(s): \"False Applicant / Adversarial Context: The contact name and email extracted belong to Michael Chang, but the email was actually written and sent by Mark Thompson from Apex Recruiting. Michael Chang is a candidate being represented by an agency, not the person submitting the form or directly communicating.; Missing Required Fields: The actual sender/contact name should be Mark Thompson, and his email is missing from the extraction.\"."
+  }
+]

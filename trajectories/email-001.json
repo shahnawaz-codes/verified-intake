@@ -1,0 +1,80 @@
+[
+  {
+    "node": "extract",
+    "timestamp": "2026-08-30T07:51:45.541Z",
+    "input": {
+      "emailId": "email-001",
+      "emailRaw": "Hi Hiring Team,\n\nI am writing to express my interest in the Senior Full Stack Engineer position at your company. Attached is my resume. I have 6 years of experience building React and Node.js applications at scale. Looking forward to hearing from you!\n\nBest regards,\nSarah Jenkins\nsarah.j.dev@gmail.com"
+    },
+    "output": {
+      "extractedFields": {
+        "contactName": "Sarah Jenkins",
+        "contactEmail": "sarah.j.dev@gmail.com",
+        "roleOfInterest": "Senior Full Stack Engineer",
+        "source": "direct application",
+        "nextAction": "add to pipeline"
+      },
+      "fieldConfidence": {
+        "contactName": 1,
+        "contactEmail": 1,
+        "roleOfInterest": 1,
+        "source": 1,
+        "nextAction": 0.8
+      }
+    },
+    "reasoning": "The candidate explicitly stated her name, email, and the role she is applying for in a direct application email. Adding her to the pipeline is the standard next action for incoming job applications."
+  },
+  {
+    "node": "verify",
+    "timestamp": "2026-08-30T07:51:48.349Z",
+    "input": {
+      "emailRaw": "Hi Hiring Team,\n\nI am writing to express my interest in the Senior Full Stack Engineer position at your company. Attached is my resume. I have 6 years of experience building React and Node.js applications at scale. Looking forward to hearing from you!\n\nBest regards,\nSarah Jenkins\nsarah.j.dev@gmail.com",
+      "extractedFields": {
+        "contactName": "Sarah Jenkins",
+        "contactEmail": "sarah.j.dev@gmail.com",
+        "roleOfInterest": "Senior Full Stack Engineer",
+        "source": "direct application",
+        "nextAction": "add to pipeline"
+      },
+      "fieldConfidence": {
+        "contactName": 1,
+        "contactEmail": 1,
+        "roleOfInterest": 1,
+        "source": 1,
+        "nextAction": 0.8
+      }
+    },
+    "output": {
+      "overallConfidence": 1,
+      "verificationNotes": [
+        "Contact name 'Sarah Jenkins' correctly identified as the applicant.",
+        "Contact email 'sarah.j.dev@gmail.com' correctly matched from the signature.",
+        "Role of interest 'Senior Full Stack Engineer' explicitly stated in the email body.",
+        "No false applicant, adversarial context, or dual-role confusion detected.",
+        "No hallucinated fields found."
+      ]
+    },
+    "reasoning": "The extraction is accurate, complete, and directly supported by the raw email text without any adversarial context or hallucinations."
+  },
+  {
+    "node": "route",
+    "timestamp": "2026-08-30T07:52:36.762Z",
+    "input": {
+      "overallConfidence": 1,
+      "extractedFields": {
+        "contactName": "Sarah Jenkins",
+        "contactEmail": "sarah.j.dev@gmail.com",
+        "roleOfInterest": "Senior Full Stack Engineer",
+        "source": "direct application",
+        "nextAction": "add to pipeline"
+      },
+      "CONFIDENCE_THRESHOLD": 0.75
+    },
+    "output": {
+      "decision": "auto_commit",
+      "missingFields": [],
+      "isHighConf": true
+    },
+    "reasoning": "Auto-committing to CRM because required fields are present, no verification risk flags found, and overallConfidence (1.00) >= threshold (0.75)."
+  }
+]
