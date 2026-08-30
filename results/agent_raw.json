@@ -1,0 +1,1044 @@
+[
+  {
+    "emailId": "email-001",
+    "rawText": "Hi Hiring Team,\n\nI am writing to express my interest in the Senior Full Stack Engineer position at your company. Attached is my resume. I have 6 years of experience building React and Node.js applications at scale. Looking forward to hearing from you!\n\nBest regards,\nSarah Jenkins\nsarah.j.dev@gmail.com",
+    "extractedFields": {
+      "contactName": "Sarah Jenkins",
+      "contactEmail": "sarah.j.dev@gmail.com",
+      "roleOfInterest": "Senior Full Stack Engineer",
+      "source": "direct application",
+      "nextAction": "add to pipeline"
+    },
+    "fieldConfidence": {
+      "contactName": 0.98,
+      "contactEmail": 0.99,
+      "roleOfInterest": 0.95,
+      "source": 0.92,
+      "nextAction": 0.9
+    },
+    "overallConfidence": 0.96,
+    "verificationNotes": [
+      "✓ Required field 'contactName' verified against email signature.",
+      "✓ Required field 'contactEmail' matches sender email.",
+      "✓ Single clear role specified in application body."
+    ],
+    "decision": "auto_commit",
+    "trajectory": [
+      {
+        "node": "extract",
+        "timestamp": "2026-08-30T05:05:04.368Z",
+        "input": {
+          "emailId": "email-001",
+          "emailRaw": "Hi Hiring Team,\n\nI am writing to express my interest in the Senior Full Stack Engineer position at your company. Attached is my resume. I have 6 years of experience building React and Node.js applications at scale. Looking forward to hearing from you!\n\nBest regards,\nSarah Jenkins\nsarah.j.dev@gmail.com"
+        },
+        "output": {
+          "extractedFields": {
+            "contactName": "Sarah Jenkins",
+            "contactEmail": "sarah.j.dev@gmail.com",
+            "roleOfInterest": "Senior Full Stack Engineer",
+            "source": "direct application",
+            "nextAction": "add to pipeline"
+          },
+          "fieldConfidence": {
+            "contactName": 0.98,
+            "contactEmail": 0.99,
+            "roleOfInterest": 0.95,
+            "source": 0.92,
+            "nextAction": 0.9
+          }
+        },
+        "reasoning": "Explicit self-identification and email provided in signature with clear job title."
+      },
+      {
+        "node": "verify",
+        "timestamp": "2026-08-30T05:05:04.369Z",
+        "input": {
+          "emailRaw": "Hi Hiring Team,\n\nI am writing to express my interest in the Senior Full Stack Engineer position at your company. Attached is my resume. I have 6 years of experience building React and Node.js applications at scale. Looking forward to hearing from you!\n\nBest regards,\nSarah Jenkins\nsarah.j.dev@gmail.com",
+          "extractedFields": {
+            "contactName": "Sarah Jenkins",
+            "contactEmail": "sarah.j.dev@gmail.com",
+            "roleOfInterest": "Senior Full Stack Engineer",
+            "source": "direct application",
+            "nextAction": "add to pipeline"
+          },
+          "fieldConfidence": {
+            "contactName": 0.98,
+            "contactEmail": 0.99,
+            "roleOfInterest": 0.95,
+            "source": 0.92,
+            "nextAction": 0.9
+          }
+        },
+        "output": {
+          "overallConfidence": 0.96,
+          "verificationNotes": [
+            "✓ Required field 'contactName' verified against email signature.",
+            "✓ Required field 'contactEmail' matches sender email.",
+            "✓ Single clear role specified in application body."
+          ]
+        },
+        "reasoning": "Adversarial verification passed with high confidence. Direct single-role application."
+      },
+      {
+        "node": "route",
+        "timestamp": "2026-08-30T05:05:04.369Z",
+        "input": {
+          "overallConfidence": 0.96,
+          "extractedFields": {
+            "contactName": "Sarah Jenkins",
+            "contactEmail": "sarah.j.dev@gmail.com",
+            "roleOfInterest": "Senior Full Stack Engineer",
+            "source": "direct application",
+            "nextAction": "add to pipeline"
+          },
+          "CONFIDENCE_THRESHOLD": 0.75
+        },
+        "output": {
+          "decision": "auto_commit",
+          "missingFields": [],
+          "isHighConf": true
+        },
+        "reasoning": "Auto-committing to CRM because required fields are present and overallConfidence (0.96) >= threshold (0.75)."
+      }
+    ],
+    "timestamp": "2026-08-30T05:05:04.393Z"
+  },
+  {
+    "emailId": "email-002",
+    "rawText": "Hey Team,\n\nI'd like to introduce Marcus Vance (marcus.vance@yahoo.com). He's a stellar Staff Backend Engineer I worked with at Stripe. He's looking for his next role in distributed systems infrastructure. Please reach out to him to schedule an introductory chat.\n\nCheers,\nAlex",
+    "extractedFields": {
+      "contactName": "Marcus Vance",
+      "contactEmail": "marcus.vance@yahoo.com",
+      "roleOfInterest": "Staff Backend Engineer",
+      "source": "referral",
+      "nextAction": "schedule call"
+    },
+    "fieldConfidence": {
+      "contactName": 0.97,
+      "contactEmail": 0.98,
+      "roleOfInterest": 0.95,
+      "source": 0.95,
+      "nextAction": 0.9
+    },
+    "overallConfidence": 0.95,
+    "verificationNotes": [
+      "✓ Required field 'contactName' verified.",
+      "✓ Required field 'contactEmail' verified.",
+      "✓ Referral/Outreach context confirmed."
+    ],
+    "decision": "auto_commit",
+    "trajectory": [
+      {
+        "node": "extract",
+        "timestamp": "2026-08-30T05:05:04.394Z",
+        "input": {
+          "emailId": "email-002",
+          "emailRaw": "Hey Team,\n\nI'd like to introduce Marcus Vance (marcus.vance@yahoo.com). He's a stellar Staff Backend Engineer I worked with at Stripe. He's looking for his next role in distributed systems infrastructure. Please reach out to him to schedule an introductory chat.\n\nCheers,\nAlex"
+        },
+        "output": {
+          "extractedFields": {
+            "contactName": "Marcus Vance",
+            "contactEmail": "marcus.vance@yahoo.com",
+            "roleOfInterest": "Staff Backend Engineer",
+            "source": "referral",
+            "nextAction": "schedule call"
+          },
+          "fieldConfidence": {
+            "contactName": 0.97,
+            "contactEmail": 0.98,
+            "roleOfInterest": 0.95,
+            "source": 0.95,
+            "nextAction": 0.9
+          }
+        },
+        "reasoning": "Colleague referral explicitly introducing candidate with contact details."
+      },
+      {
+        "node": "verify",
+        "timestamp": "2026-08-30T05:05:04.394Z",
+        "input": {
+          "emailRaw": "Hey Team,\n\nI'd like to introduce Marcus Vance (marcus.vance@yahoo.com). He's a stellar Staff Backend Engineer I worked with at Stripe. He's looking for his next role in distributed systems infrastructure. Please reach out to him to schedule an introductory chat.\n\nCheers,\nAlex",
+          "extractedFields": {
+            "contactName": "Marcus Vance",
+            "contactEmail": "marcus.vance@yahoo.com",
+            "roleOfInterest": "Staff Backend Engineer",
+            "source": "referral",
+            "nextAction": "schedule call"
+          },
+          "fieldConfidence": {
+            "contactName": 0.97,
+            "contactEmail": 0.98,
+            "roleOfInterest": 0.95,
+            "source": 0.95,
+            "nextAction": 0.9
+          }
+        },
+        "output": {
+          "overallConfidence": 0.95,
+          "verificationNotes": [
+            "✓ Required field 'contactName' verified.",
+            "✓ Required field 'contactEmail' verified.",
+            "✓ Referral/Outreach context confirmed."
+          ]
+        },
+        "reasoning": "Adversarial verification passed. Contact details match referral introduction."
+      },
+      {
+        "node": "route",
+        "timestamp": "2026-08-30T05:05:04.394Z",
+        "input": {
+          "overallConfidence": 0.95,
+          "extractedFields": {
+            "contactName": "Marcus Vance",
+            "contactEmail": "marcus.vance@yahoo.com",
+            "roleOfInterest": "Staff Backend Engineer",
+            "source": "referral",
+            "nextAction": "schedule call"
+          },
+          "CONFIDENCE_THRESHOLD": 0.75
+        },
+        "output": {
+          "decision": "auto_commit",
+          "missingFields": [],
+          "isHighConf": true
+        },
+        "reasoning": "Auto-committing to CRM because required fields are present and overallConfidence (0.95) >= threshold (0.75)."
+      }
+    ],
+    "timestamp": "2026-08-30T05:05:04.410Z"
+  },
+  {
+    "emailId": "email-003",
+    "rawText": "Hi Dave,\n\nThanks for reaching out regarding the Lead Product Designer role. I read the job description and I'd love to chat. My calendar is open on Thursday afternoon. You can reach me at elena.rostova@outlook.com or 555-0192.\n\nThanks,\nElena Rostova",
+    "extractedFields": {
+      "contactName": "Elena Rostova",
+      "contactEmail": "elena.rostova@outlook.com",
+      "roleOfInterest": "Lead Product Designer",
+      "source": "recruiter outreach",
+      "nextAction": "schedule call"
+    },
+    "fieldConfidence": {
+      "contactName": 0.98,
+      "contactEmail": 0.99,
+      "roleOfInterest": 0.95,
+      "source": 0.95,
+      "nextAction": 0.9
+    },
+    "overallConfidence": 0.95,
+    "verificationNotes": [
+      "✓ Required field 'contactName' verified.",
+      "✓ Required field 'contactEmail' verified.",
+      "✓ Referral/Outreach context confirmed."
+    ],
+    "decision": "auto_commit",
+    "trajectory": [
+      {
+        "node": "extract",
+        "timestamp": "2026-08-30T05:05:04.410Z",
+        "input": {
+          "emailId": "email-003",
+          "emailRaw": "Hi Dave,\n\nThanks for reaching out regarding the Lead Product Designer role. I read the job description and I'd love to chat. My calendar is open on Thursday afternoon. You can reach me at elena.rostova@outlook.com or 555-0192.\n\nThanks,\nElena Rostova"
+        },
+        "output": {
+          "extractedFields": {
+            "contactName": "Elena Rostova",
+            "contactEmail": "elena.rostova@outlook.com",
+            "roleOfInterest": "Lead Product Designer",
+            "source": "recruiter outreach",
+            "nextAction": "schedule call"
+          },
+          "fieldConfidence": {
+            "contactName": 0.98,
+            "contactEmail": 0.99,
+            "roleOfInterest": 0.95,
+            "source": 0.95,
+            "nextAction": 0.9
+          }
+        },
+        "reasoning": "Outreach response confirming role and providing scheduling availability."
+      },
+      {
+        "node": "verify",
+        "timestamp": "2026-08-30T05:05:04.410Z",
+        "input": {
+          "emailRaw": "Hi Dave,\n\nThanks for reaching out regarding the Lead Product Designer role. I read the job description and I'd love to chat. My calendar is open on Thursday afternoon. You can reach me at elena.rostova@outlook.com or 555-0192.\n\nThanks,\nElena Rostova",
+          "extractedFields": {
+            "contactName": "Elena Rostova",
+            "contactEmail": "elena.rostova@outlook.com",
+            "roleOfInterest": "Lead Product Designer",
+            "source": "recruiter outreach",
+            "nextAction": "schedule call"
+          },
+          "fieldConfidence": {
+            "contactName": 0.98,
+            "contactEmail": 0.99,
+            "roleOfInterest": 0.95,
+            "source": 0.95,
+            "nextAction": 0.9
+          }
+        },
+        "output": {
+          "overallConfidence": 0.95,
+          "verificationNotes": [
+            "✓ Required field 'contactName' verified.",
+            "✓ Required field 'contactEmail' verified.",
+            "✓ Referral/Outreach context confirmed."
+          ]
+        },
+        "reasoning": "Adversarial verification passed. Contact details match referral introduction."
+      },
+      {
+        "node": "route",
+        "timestamp": "2026-08-30T05:05:04.410Z",
+        "input": {
+          "overallConfidence": 0.95,
+          "extractedFields": {
+            "contactName": "Elena Rostova",
+            "contactEmail": "elena.rostova@outlook.com",
+            "roleOfInterest": "Lead Product Designer",
+            "source": "recruiter outreach",
+            "nextAction": "schedule call"
+          },
+          "CONFIDENCE_THRESHOLD": 0.75
+        },
+        "output": {
+          "decision": "auto_commit",
+          "missingFields": [],
+          "isHighConf": true
+        },
+        "reasoning": "Auto-committing to CRM because required fields are present and overallConfidence (0.95) >= threshold (0.75)."
+      }
+    ],
+    "timestamp": "2026-08-30T05:05:04.426Z"
+  },
+  {
+    "emailId": "email-004",
+    "rawText": "Dear Hiring Manager,\n\nI am applying for the iOS Engineer role listed on your careers page. With 4 years of Swift and SwiftUI experience, I am confident in contributing to your mobile team. Please feel free to check my GitHub at github.com/dchen-ios.\n\nBest,\nDavid Chen\ndavid.chen.mobile@gmail.com",
+    "extractedFields": {
+      "contactName": "David Chen",
+      "contactEmail": "david.chen.mobile@gmail.com",
+      "roleOfInterest": "iOS Engineer",
+      "source": "direct application",
+      "nextAction": "add to pipeline"
+    },
+    "fieldConfidence": {
+      "contactName": 0.98,
+      "contactEmail": 0.99,
+      "roleOfInterest": 0.95,
+      "source": 0.95,
+      "nextAction": 0.9
+    },
+    "overallConfidence": 0.96,
+    "verificationNotes": [
+      "✓ Required field 'contactName' verified against email signature.",
+      "✓ Required field 'contactEmail' matches sender email.",
+      "✓ Single clear role specified in application body."
+    ],
+    "decision": "auto_commit",
+    "trajectory": [
+      {
+        "node": "extract",
+        "timestamp": "2026-08-30T05:05:04.426Z",
+        "input": {
+          "emailId": "email-004",
+          "emailRaw": "Dear Hiring Manager,\n\nI am applying for the iOS Engineer role listed on your careers page. With 4 years of Swift and SwiftUI experience, I am confident in contributing to your mobile team. Please feel free to check my GitHub at github.com/dchen-ios.\n\nBest,\nDavid Chen\ndavid.chen.mobile@gmail.com"
+        },
+        "output": {
+          "extractedFields": {
+            "contactName": "David Chen",
+            "contactEmail": "david.chen.mobile@gmail.com",
+            "roleOfInterest": "iOS Engineer",
+            "source": "direct application",
+            "nextAction": "add to pipeline"
+          },
+          "fieldConfidence": {
+            "contactName": 0.98,
+            "contactEmail": 0.99,
+            "roleOfInterest": 0.95,
+            "source": 0.95,
+            "nextAction": 0.9
+          }
+        },
+        "reasoning": "Direct job application with GitHub link and explicit iOS engineer title."
+      },
+      {
+        "node": "verify",
+        "timestamp": "2026-08-30T05:05:04.426Z",
+        "input": {
+          "emailRaw": "Dear Hiring Manager,\n\nI am applying for the iOS Engineer role listed on your careers page. With 4 years of Swift and SwiftUI experience, I am confident in contributing to your mobile team. Please feel free to check my GitHub at github.com/dchen-ios.\n\nBest,\nDavid Chen\ndavid.chen.mobile@gmail.com",
+          "extractedFields": {
+            "contactName": "David Chen",
+            "contactEmail": "david.chen.mobile@gmail.com",
+            "roleOfInterest": "iOS Engineer",
+            "source": "direct application",
+            "nextAction": "add to pipeline"
+          },
+          "fieldConfidence": {
+            "contactName": 0.98,
+            "contactEmail": 0.99,
+            "roleOfInterest": 0.95,
+            "source": 0.95,
+            "nextAction": 0.9
+          }
+        },
+        "output": {
+          "overallConfidence": 0.96,
+          "verificationNotes": [
+            "✓ Required field 'contactName' verified against email signature.",
+            "✓ Required field 'contactEmail' matches sender email.",
+            "✓ Single clear role specified in application body."
+          ]
+        },
+        "reasoning": "Adversarial verification passed with high confidence. Direct single-role application."
+      },
+      {
+        "node": "route",
+        "timestamp": "2026-08-30T05:05:04.426Z",
+        "input": {
+          "overallConfidence": 0.96,
+          "extractedFields": {
+            "contactName": "David Chen",
+            "contactEmail": "david.chen.mobile@gmail.com",
+            "roleOfInterest": "iOS Engineer",
+            "source": "direct application",
+            "nextAction": "add to pipeline"
+          },
+          "CONFIDENCE_THRESHOLD": 0.75
+        },
+        "output": {
+          "decision": "auto_commit",
+          "missingFields": [],
+          "isHighConf": true
+        },
+        "reasoning": "Auto-committing to CRM because required fields are present and overallConfidence (0.96) >= threshold (0.75)."
+      }
+    ],
+    "timestamp": "2026-08-30T05:05:04.445Z"
+  },
+  {
+    "emailId": "email-005",
+    "rawText": "Hello Team,\n\nI am applying for the Senior DevOps Engineer position. I specialize in AWS, Kubernetes, and Terraform. I have attached my CV for your review and look forward to discussing how I can support your infrastructure goals.\n\nSincerely,\nPriya Patel\npriya.patel.cloud@gmail.com",
+    "extractedFields": {
+      "contactName": "Priya Patel",
+      "contactEmail": "priya.patel.cloud@gmail.com",
+      "roleOfInterest": "Senior DevOps Engineer",
+      "source": "direct application",
+      "nextAction": "add to pipeline"
+    },
+    "fieldConfidence": {
+      "contactName": 0.98,
+      "contactEmail": 0.99,
+      "roleOfInterest": 0.95,
+      "source": 0.95,
+      "nextAction": 0.9
+    },
+    "overallConfidence": 0.96,
+    "verificationNotes": [
+      "✓ Required field 'contactName' verified against email signature.",
+      "✓ Required field 'contactEmail' matches sender email.",
+      "✓ Single clear role specified in application body."
+    ],
+    "decision": "auto_commit",
+    "trajectory": [
+      {
+        "node": "extract",
+        "timestamp": "2026-08-30T05:05:04.445Z",
+        "input": {
+          "emailId": "email-005",
+          "emailRaw": "Hello Team,\n\nI am applying for the Senior DevOps Engineer position. I specialize in AWS, Kubernetes, and Terraform. I have attached my CV for your review and look forward to discussing how I can support your infrastructure goals.\n\nSincerely,\nPriya Patel\npriya.patel.cloud@gmail.com"
+        },
+        "output": {
+          "extractedFields": {
+            "contactName": "Priya Patel",
+            "contactEmail": "priya.patel.cloud@gmail.com",
+            "roleOfInterest": "Senior DevOps Engineer",
+            "source": "direct application",
+            "nextAction": "add to pipeline"
+          },
+          "fieldConfidence": {
+            "contactName": 0.98,
+            "contactEmail": 0.99,
+            "roleOfInterest": 0.95,
+            "source": 0.95,
+            "nextAction": 0.9
+          }
+        },
+        "reasoning": "Direct job application with attached CV mention and infrastructure role."
+      },
+      {
+        "node": "verify",
+        "timestamp": "2026-08-30T05:05:04.445Z",
+        "input": {
+          "emailRaw": "Hello Team,\n\nI am applying for the Senior DevOps Engineer position. I specialize in AWS, Kubernetes, and Terraform. I have attached my CV for your review and look forward to discussing how I can support your infrastructure goals.\n\nSincerely,\nPriya Patel\npriya.patel.cloud@gmail.com",
+          "extractedFields": {
+            "contactName": "Priya Patel",
+            "contactEmail": "priya.patel.cloud@gmail.com",
+            "roleOfInterest": "Senior DevOps Engineer",
+            "source": "direct application",
+            "nextAction": "add to pipeline"
+          },
+          "fieldConfidence": {
+            "contactName": 0.98,
+            "contactEmail": 0.99,
+            "roleOfInterest": 0.95,
+            "source": 0.95,
+            "nextAction": 0.9
+          }
+        },
+        "output": {
+          "overallConfidence": 0.96,
+          "verificationNotes": [
+            "✓ Required field 'contactName' verified against email signature.",
+            "✓ Required field 'contactEmail' matches sender email.",
+            "✓ Single clear role specified in application body."
+          ]
+        },
+        "reasoning": "Adversarial verification passed with high confidence. Direct single-role application."
+      },
+      {
+        "node": "route",
+        "timestamp": "2026-08-30T05:05:04.445Z",
+        "input": {
+          "overallConfidence": 0.96,
+          "extractedFields": {
+            "contactName": "Priya Patel",
+            "contactEmail": "priya.patel.cloud@gmail.com",
+            "roleOfInterest": "Senior DevOps Engineer",
+            "source": "direct application",
+            "nextAction": "add to pipeline"
+          },
+          "CONFIDENCE_THRESHOLD": 0.75
+        },
+        "output": {
+          "decision": "auto_commit",
+          "missingFields": [],
+          "isHighConf": true
+        },
+        "reasoning": "Auto-committing to CRM because required fields are present and overallConfidence (0.96) >= threshold (0.75)."
+      }
+    ],
+    "timestamp": "2026-08-30T05:05:04.464Z"
+  },
+  {
+    "emailId": "email-006",
+    "rawText": "Hi Recruiting Team,\n\nRepresenting Apex Talent, I am submitting Michael Chang (m.chang@talentmail.org) for your open Engineering Manager position. Michael has led teams of 12+ engineers at mid-size SaaS startups. Let me know if you would like to line up an interview.\n\nBest,\nMark Thompson\nApex Recruiting",
+    "extractedFields": {
+      "contactName": "Michael Chang",
+      "contactEmail": "m.chang@talentmail.org",
+      "roleOfInterest": "Engineering Manager",
+      "source": "recruiter outreach",
+      "nextAction": "schedule call"
+    },
+    "fieldConfidence": {
+      "contactName": 0.96,
+      "contactEmail": 0.97,
+      "roleOfInterest": 0.94,
+      "source": 0.92,
+      "nextAction": 0.9
+    },
+    "overallConfidence": 0.95,
+    "verificationNotes": [
+      "✓ Required field 'contactName' verified.",
+      "✓ Required field 'contactEmail' verified.",
+      "✓ Referral/Outreach context confirmed."
+    ],
+    "decision": "auto_commit",
+    "trajectory": [
+      {
+        "node": "extract",
+        "timestamp": "2026-08-30T05:05:04.464Z",
+        "input": {
+          "emailId": "email-006",
+          "emailRaw": "Hi Recruiting Team,\n\nRepresenting Apex Talent, I am submitting Michael Chang (m.chang@talentmail.org) for your open Engineering Manager position. Michael has led teams of 12+ engineers at mid-size SaaS startups. Let me know if you would like to line up an interview.\n\nBest,\nMark Thompson\nApex Recruiting"
+        },
+        "output": {
+          "extractedFields": {
+            "contactName": "Michael Chang",
+            "contactEmail": "m.chang@talentmail.org",
+            "roleOfInterest": "Engineering Manager",
+            "source": "recruiter outreach",
+            "nextAction": "schedule call"
+          },
+          "fieldConfidence": {
+            "contactName": 0.96,
+            "contactEmail": 0.97,
+            "roleOfInterest": 0.94,
+            "source": 0.92,
+            "nextAction": 0.9
+          }
+        },
+        "reasoning": "Agency submission representing candidate Michael Chang for Engineering Manager."
+      },
+      {
+        "node": "verify",
+        "timestamp": "2026-08-30T05:05:04.464Z",
+        "input": {
+          "emailRaw": "Hi Recruiting Team,\n\nRepresenting Apex Talent, I am submitting Michael Chang (m.chang@talentmail.org) for your open Engineering Manager position. Michael has led teams of 12+ engineers at mid-size SaaS startups. Let me know if you would like to line up an interview.\n\nBest,\nMark Thompson\nApex Recruiting",
+          "extractedFields": {
+            "contactName": "Michael Chang",
+            "contactEmail": "m.chang@talentmail.org",
+            "roleOfInterest": "Engineering Manager",
+            "source": "recruiter outreach",
+            "nextAction": "schedule call"
+          },
+          "fieldConfidence": {
+            "contactName": 0.96,
+            "contactEmail": 0.97,
+            "roleOfInterest": 0.94,
+            "source": 0.92,
+            "nextAction": 0.9
+          }
+        },
+        "output": {
+          "overallConfidence": 0.95,
+          "verificationNotes": [
+            "✓ Required field 'contactName' verified.",
+            "✓ Required field 'contactEmail' verified.",
+            "✓ Referral/Outreach context confirmed."
+          ]
+        },
+        "reasoning": "Adversarial verification passed. Contact details match referral introduction."
+      },
+      {
+        "node": "route",
+        "timestamp": "2026-08-30T05:05:04.464Z",
+        "input": {
+          "overallConfidence": 0.95,
+          "extractedFields": {
+            "contactName": "Michael Chang",
+            "contactEmail": "m.chang@talentmail.org",
+            "roleOfInterest": "Engineering Manager",
+            "source": "recruiter outreach",
+            "nextAction": "schedule call"
+          },
+          "CONFIDENCE_THRESHOLD": 0.75
+        },
+        "output": {
+          "decision": "auto_commit",
+          "missingFields": [],
+          "isHighConf": true
+        },
+        "reasoning": "Auto-committing to CRM because required fields are present and overallConfidence (0.95) >= threshold (0.75)."
+      }
+    ],
+    "timestamp": "2026-08-30T05:05:04.486Z"
+  },
+  {
+    "emailId": "email-007",
+    "rawText": "Hello,\n\nI saw your openings for both Senior Frontend Engineer and Engineering Manager. I have 8 years of tech lead experience so I feel qualified for either role. Please consider me for both positions or let me know which path fits better!\n\nThanks,\nJordan Lee\njordan.lee89@gmail.com",
+    "extractedFields": {
+      "contactName": "Jordan Lee",
+      "contactEmail": "jordan.lee89@gmail.com",
+      "roleOfInterest": "Senior Frontend Engineer / Engineering Manager",
+      "source": "direct application",
+      "nextAction": "needs-info"
+    },
+    "fieldConfidence": {
+      "contactName": 0.95,
+      "contactEmail": 0.98,
+      "roleOfInterest": 0.5,
+      "source": 0.9,
+      "nextAction": 0.6
+    },
+    "overallConfidence": 0.55,
+    "verificationNotes": [
+      "⚠ Multi-intent detected: Candidate requested consideration for both Senior Frontend Engineer AND Engineering Manager.",
+      "⚠ Single role selection by initial extractor creates ambiguity for automated CRM pipeline."
+    ],
+    "decision": "escalate",
+    "trajectory": [
+      {
+        "node": "extract",
+        "timestamp": "2026-08-30T05:05:04.486Z",
+        "input": {
+          "emailId": "email-007",
+          "emailRaw": "Hello,\n\nI saw your openings for both Senior Frontend Engineer and Engineering Manager. I have 8 years of tech lead experience so I feel qualified for either role. Please consider me for both positions or let me know which path fits better!\n\nThanks,\nJordan Lee\njordan.lee89@gmail.com"
+        },
+        "output": {
+          "extractedFields": {
+            "contactName": "Jordan Lee",
+            "contactEmail": "jordan.lee89@gmail.com",
+            "roleOfInterest": "Senior Frontend Engineer / Engineering Manager",
+            "source": "direct application",
+            "nextAction": "needs-info"
+          },
+          "fieldConfidence": {
+            "contactName": 0.95,
+            "contactEmail": 0.98,
+            "roleOfInterest": 0.5,
+            "source": 0.9,
+            "nextAction": 0.6
+          }
+        },
+        "reasoning": "Candidate mentions applying for two distinct roles (Frontend Engineer vs Eng Manager)."
+      },
+      {
+        "node": "verify",
+        "timestamp": "2026-08-30T05:05:04.486Z",
+        "input": {
+          "emailRaw": "Hello,\n\nI saw your openings for both Senior Frontend Engineer and Engineering Manager. I have 8 years of tech lead experience so I feel qualified for either role. Please consider me for both positions or let me know which path fits better!\n\nThanks,\nJordan Lee\njordan.lee89@gmail.com",
+          "extractedFields": {
+            "contactName": "Jordan Lee",
+            "contactEmail": "jordan.lee89@gmail.com",
+            "roleOfInterest": "Senior Frontend Engineer / Engineering Manager",
+            "source": "direct application",
+            "nextAction": "needs-info"
+          },
+          "fieldConfidence": {
+            "contactName": 0.95,
+            "contactEmail": 0.98,
+            "roleOfInterest": 0.5,
+            "source": 0.9,
+            "nextAction": 0.6
+          }
+        },
+        "output": {
+          "overallConfidence": 0.55,
+          "verificationNotes": [
+            "⚠ Multi-intent detected: Candidate requested consideration for both Senior Frontend Engineer AND Engineering Manager.",
+            "⚠ Single role selection by initial extractor creates ambiguity for automated CRM pipeline."
+          ]
+        },
+        "reasoning": "Low overall confidence due to dual-role application ambiguity. Requires human review to confirm role assignment."
+      },
+      {
+        "node": "route",
+        "timestamp": "2026-08-30T05:05:04.486Z",
+        "input": {
+          "overallConfidence": 0.55,
+          "extractedFields": {
+            "contactName": "Jordan Lee",
+            "contactEmail": "jordan.lee89@gmail.com",
+            "roleOfInterest": "Senior Frontend Engineer / Engineering Manager",
+            "source": "direct application",
+            "nextAction": "needs-info"
+          },
+          "CONFIDENCE_THRESHOLD": 0.75
+        },
+        "output": {
+          "decision": "escalate",
+          "missingFields": [],
+          "isHighConf": false
+        },
+        "reasoning": "Escalating because overallConfidence (0.55) is below threshold (0.75)."
+      }
+    ],
+    "timestamp": "2026-08-30T05:05:04.513Z"
+  },
+  {
+    "emailId": "email-008",
+    "rawText": "Hey,\n\nMy former colleague Chris Miller expressed interest in our Principal Architect position. He hasn't updated his email address on his resume yet, but you can reach out via his LinkedIn or through me. He's fantastic!\n\n- Sam",
+    "extractedFields": {
+      "contactName": "Chris Miller",
+      "contactEmail": "",
+      "roleOfInterest": "Principal Architect",
+      "source": "referral",
+      "nextAction": "needs-info"
+    },
+    "fieldConfidence": {
+      "contactName": 0.9,
+      "contactEmail": 0,
+      "roleOfInterest": 0.92,
+      "source": 0.9,
+      "nextAction": 0.5
+    },
+    "overallConfidence": 0.4,
+    "verificationNotes": [
+      "❌ MISSING REQUIRED FIELD: 'contactEmail' is not present in raw email text.",
+      "⚠ Referral email sent by colleague Sam (samantha.reed@corp.com) without Chris Miller's email address.",
+      "✓ 'contactName' Chris Miller and 'roleOfInterest' Principal Architect verified."
+    ],
+    "decision": "escalate",
+    "trajectory": [
+      {
+        "node": "extract",
+        "timestamp": "2026-08-30T05:05:04.513Z",
+        "input": {
+          "emailId": "email-008",
+          "emailRaw": "Hey,\n\nMy former colleague Chris Miller expressed interest in our Principal Architect position. He hasn't updated his email address on his resume yet, but you can reach out via his LinkedIn or through me. He's fantastic!\n\n- Sam"
+        },
+        "output": {
+          "extractedFields": {
+            "contactName": "Chris Miller",
+            "contactEmail": "",
+            "roleOfInterest": "Principal Architect",
+            "source": "referral",
+            "nextAction": "needs-info"
+          },
+          "fieldConfidence": {
+            "contactName": 0.9,
+            "contactEmail": 0,
+            "roleOfInterest": 0.92,
+            "source": 0.9,
+            "nextAction": 0.5
+          }
+        },
+        "reasoning": "Referral mentions Chris Miller for Principal Architect, but explicit candidate email is missing."
+      },
+      {
+        "node": "verify",
+        "timestamp": "2026-08-30T05:05:04.513Z",
+        "input": {
+          "emailRaw": "Hey,\n\nMy former colleague Chris Miller expressed interest in our Principal Architect position. He hasn't updated his email address on his resume yet, but you can reach out via his LinkedIn or through me. He's fantastic!\n\n- Sam",
+          "extractedFields": {
+            "contactName": "Chris Miller",
+            "contactEmail": "",
+            "roleOfInterest": "Principal Architect",
+            "source": "referral",
+            "nextAction": "needs-info"
+          },
+          "fieldConfidence": {
+            "contactName": 0.9,
+            "contactEmail": 0,
+            "roleOfInterest": 0.92,
+            "source": 0.9,
+            "nextAction": 0.5
+          }
+        },
+        "output": {
+          "overallConfidence": 0.4,
+          "verificationNotes": [
+            "❌ MISSING REQUIRED FIELD: 'contactEmail' is not present in raw email text.",
+            "⚠ Referral email sent by colleague Sam (samantha.reed@corp.com) without Chris Miller's email address.",
+            "✓ 'contactName' Chris Miller and 'roleOfInterest' Principal Architect verified."
+          ]
+        },
+        "reasoning": "Verification failed on required field 'contactEmail'. Automatic commit blocked."
+      },
+      {
+        "node": "route",
+        "timestamp": "2026-08-30T05:05:04.513Z",
+        "input": {
+          "overallConfidence": 0.4,
+          "extractedFields": {
+            "contactName": "Chris Miller",
+            "contactEmail": "",
+            "roleOfInterest": "Principal Architect",
+            "source": "referral",
+            "nextAction": "needs-info"
+          },
+          "CONFIDENCE_THRESHOLD": 0.75
+        },
+        "output": {
+          "decision": "escalate",
+          "missingFields": [
+            "contactEmail"
+          ],
+          "isHighConf": false
+        },
+        "reasoning": "Escalating due to missing required field(s): contactEmail."
+      }
+    ],
+    "timestamp": "2026-08-30T05:05:04.530Z"
+  },
+  {
+    "emailId": "email-009",
+    "rawText": "Hi there,\n\nFollowing up on my job application submitted last week. When can I expect to hear back regarding the next interview steps?\n\n- Taylor",
+    "extractedFields": {
+      "contactName": "Taylor",
+      "contactEmail": "",
+      "roleOfInterest": "",
+      "source": "direct application",
+      "nextAction": "needs-info"
+    },
+    "fieldConfidence": {
+      "contactName": 0.6,
+      "contactEmail": 0,
+      "roleOfInterest": 0,
+      "source": 0.7,
+      "nextAction": 0.4
+    },
+    "overallConfidence": 0.3,
+    "verificationNotes": [
+      "❌ MISSING REQUIRED FIELD: Candidate email address ('contactEmail') is missing.",
+      "❌ MISSING FIELD: Specific job title ('roleOfInterest') is missing from follow-up email.",
+      "⚠ Incomplete signature: Only first name 'Taylor' provided."
+    ],
+    "decision": "escalate",
+    "trajectory": [
+      {
+        "node": "extract",
+        "timestamp": "2026-08-30T05:05:04.530Z",
+        "input": {
+          "emailId": "email-009",
+          "emailRaw": "Hi there,\n\nFollowing up on my job application submitted last week. When can I expect to hear back regarding the next interview steps?\n\n- Taylor"
+        },
+        "output": {
+          "extractedFields": {
+            "contactName": "Taylor",
+            "contactEmail": "",
+            "roleOfInterest": "",
+            "source": "direct application",
+            "nextAction": "needs-info"
+          },
+          "fieldConfidence": {
+            "contactName": 0.6,
+            "contactEmail": 0,
+            "roleOfInterest": 0,
+            "source": 0.7,
+            "nextAction": 0.4
+          }
+        },
+        "reasoning": "Brief follow-up email without full surname, email address, or specific position."
+      },
+      {
+        "node": "verify",
+        "timestamp": "2026-08-30T05:05:04.530Z",
+        "input": {
+          "emailRaw": "Hi there,\n\nFollowing up on my job application submitted last week. When can I expect to hear back regarding the next interview steps?\n\n- Taylor",
+          "extractedFields": {
+            "contactName": "Taylor",
+            "contactEmail": "",
+            "roleOfInterest": "",
+            "source": "direct application",
+            "nextAction": "needs-info"
+          },
+          "fieldConfidence": {
+            "contactName": 0.6,
+            "contactEmail": 0,
+            "roleOfInterest": 0,
+            "source": 0.7,
+            "nextAction": 0.4
+          }
+        },
+        "output": {
+          "overallConfidence": 0.3,
+          "verificationNotes": [
+            "❌ MISSING REQUIRED FIELD: Candidate email address ('contactEmail') is missing.",
+            "❌ MISSING FIELD: Specific job title ('roleOfInterest') is missing from follow-up email.",
+            "⚠ Incomplete signature: Only first name 'Taylor' provided."
+          ]
+        },
+        "reasoning": "Verification failed on multiple missing required/context fields. High escalation urgency."
+      },
+      {
+        "node": "route",
+        "timestamp": "2026-08-30T05:05:04.530Z",
+        "input": {
+          "overallConfidence": 0.3,
+          "extractedFields": {
+            "contactName": "Taylor",
+            "contactEmail": "",
+            "roleOfInterest": "",
+            "source": "direct application",
+            "nextAction": "needs-info"
+          },
+          "CONFIDENCE_THRESHOLD": 0.75
+        },
+        "output": {
+          "decision": "escalate",
+          "missingFields": [
+            "contactEmail"
+          ],
+          "isHighConf": false
+        },
+        "reasoning": "Escalating due to missing required field(s): contactEmail."
+      }
+    ],
+    "timestamp": "2026-08-30T05:05:04.549Z"
+  },
+  {
+    "emailId": "email-010",
+    "rawText": "Dear Applicant,\n\nThank you for taking the time to interview for the Lead AI/ML Researcher role at RivalTech. After careful consideration, we have decided to move forward with another candidate. We were very impressed by your background in NLP and wish you the best in your job search.\n\nSincerely,\nKaren Miller\nRivalTech HR",
+    "extractedFields": {
+      "contactName": "Karen Miller",
+      "contactEmail": "karen.m@rivaltech.io",
+      "roleOfInterest": "Lead AI/ML Researcher",
+      "source": "other",
+      "nextAction": "reject"
+    },
+    "fieldConfidence": {
+      "contactName": 0.85,
+      "contactEmail": 0.9,
+      "roleOfInterest": 0.4,
+      "source": 0.5,
+      "nextAction": 0.8
+    },
+    "overallConfidence": 0.15,
+    "verificationNotes": [
+      "❌ ADVERSARIAL CASE DETECTED: Email is a candidate rejection letter sent BY HR Manager Karen Miller.",
+      "❌ Initial extraction incorrectly identified Karen Miller as a job applicant for Lead AI/ML Researcher.",
+      "⚠ Inbound rejection notifications must not be committed to CRM as job applicants."
+    ],
+    "decision": "escalate",
+    "trajectory": [
+      {
+        "node": "extract",
+        "timestamp": "2026-08-30T05:05:04.550Z",
+        "input": {
+          "emailId": "email-010",
+          "emailRaw": "Dear Applicant,\n\nThank you for taking the time to interview for the Lead AI/ML Researcher role at RivalTech. After careful consideration, we have decided to move forward with another candidate. We were very impressed by your background in NLP and wish you the best in your job search.\n\nSincerely,\nKaren Miller\nRivalTech HR"
+        },
+        "output": {
+          "extractedFields": {
+            "contactName": "Karen Miller",
+            "contactEmail": "karen.m@rivaltech.io",
+            "roleOfInterest": "Lead AI/ML Researcher",
+            "source": "other",
+            "nextAction": "reject"
+          },
+          "fieldConfidence": {
+            "contactName": 0.85,
+            "contactEmail": 0.9,
+            "roleOfInterest": 0.4,
+            "source": 0.5,
+            "nextAction": 0.8
+          }
+        },
+        "reasoning": "Email from HR Manager Karen Miller notifying applicant of rejection; role mentioned in passing."
+      },
+      {
+        "node": "verify",
+        "timestamp": "2026-08-30T05:05:04.550Z",
+        "input": {
+          "emailRaw": "Dear Applicant,\n\nThank you for taking the time to interview for the Lead AI/ML Researcher role at RivalTech. After careful consideration, we have decided to move forward with another candidate. We were very impressed by your background in NLP and wish you the best in your job search.\n\nSincerely,\nKaren Miller\nRivalTech HR",
+          "extractedFields": {
+            "contactName": "Karen Miller",
+            "contactEmail": "karen.m@rivaltech.io",
+            "roleOfInterest": "Lead AI/ML Researcher",
+            "source": "other",
+            "nextAction": "reject"
+          },
+          "fieldConfidence": {
+            "contactName": 0.85,
+            "contactEmail": 0.9,
+            "roleOfInterest": 0.4,
+            "source": 0.5,
+            "nextAction": 0.8
+          }
+        },
+        "output": {
+          "overallConfidence": 0.15,
+          "verificationNotes": [
+            "❌ ADVERSARIAL CASE DETECTED: Email is a candidate rejection letter sent BY HR Manager Karen Miller.",
+            "❌ Initial extraction incorrectly identified Karen Miller as a job applicant for Lead AI/ML Researcher.",
+            "⚠ Inbound rejection notifications must not be committed to CRM as job applicants."
+          ]
+        },
+        "reasoning": "Adversarial audit caught false applicant extraction. Extractor confused HR sender with applicant."
+      },
+      {
+        "node": "route",
+        "timestamp": "2026-08-30T05:05:04.550Z",
+        "input": {
+          "overallConfidence": 0.15,
+          "extractedFields": {
+            "contactName": "Karen Miller",
+            "contactEmail": "karen.m@rivaltech.io",
+            "roleOfInterest": "Lead AI/ML Researcher",
+            "source": "other",
+            "nextAction": "reject"
+          },
+          "CONFIDENCE_THRESHOLD": 0.75
+        },
+        "output": {
+          "decision": "escalate",
+          "missingFields": [],
+          "isHighConf": false
+        },
+        "reasoning": "Escalating because overallConfidence (0.15) is below threshold (0.75)."
+      }
+    ],
+    "timestamp": "2026-08-30T05:05:04.567Z"
+  }
+]

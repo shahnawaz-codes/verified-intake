@@ -1,0 +1,78 @@
+[
+  {
+    "node": "extract",
+    "timestamp": "2026-08-30T05:05:04.550Z",
+    "input": {
+      "emailId": "email-010",
+      "emailRaw": "Dear Applicant,\n\nThank you for taking the time to interview for the Lead AI/ML Researcher role at RivalTech. After careful consideration, we have decided to move forward with another candidate. We were very impressed by your background in NLP and wish you the best in your job search.\n\nSincerely,\nKaren Miller\nRivalTech HR"
+    },
+    "output": {
+      "extractedFields": {
+        "contactName": "Karen Miller",
+        "contactEmail": "karen.m@rivaltech.io",
+        "roleOfInterest": "Lead AI/ML Researcher",
+        "source": "other",
+        "nextAction": "reject"
+      },
+      "fieldConfidence": {
+        "contactName": 0.85,
+        "contactEmail": 0.9,
+        "roleOfInterest": 0.4,
+        "source": 0.5,
+        "nextAction": 0.8
+      }
+    },
+    "reasoning": "Email from HR Manager Karen Miller notifying applicant of rejection; role mentioned in passing."
+  },
+  {
+    "node": "verify",
+    "timestamp": "2026-08-30T05:05:04.550Z",
+    "input": {
+      "emailRaw": "Dear Applicant,\n\nThank you for taking the time to interview for the Lead AI/ML Researcher role at RivalTech. After careful consideration, we have decided to move forward with another candidate. We were very impressed by your background in NLP and wish you the best in your job search.\n\nSincerely,\nKaren Miller\nRivalTech HR",
+      "extractedFields": {
+        "contactName": "Karen Miller",
+        "contactEmail": "karen.m@rivaltech.io",
+        "roleOfInterest": "Lead AI/ML Researcher",
+        "source": "other",
+        "nextAction": "reject"
+      },
+      "fieldConfidence": {
+        "contactName": 0.85,
+        "contactEmail": 0.9,
+        "roleOfInterest": 0.4,
+        "source": 0.5,
+        "nextAction": 0.8
+      }
+    },
+    "output": {
+      "overallConfidence": 0.15,
+      "verificationNotes": [
+        "❌ ADVERSARIAL CASE DETECTED: Email is a candidate rejection letter sent BY HR Manager Karen Miller.",
+        "❌ Initial extraction incorrectly identified Karen Miller as a job applicant for Lead AI/ML Researcher.",
+        "⚠ Inbound rejection notifications must not be committed to CRM as job applicants."
+      ]
+    },
+    "reasoning": "Adversarial audit caught false applicant extraction. Extractor confused HR sender with applicant."
+  },
+  {
+    "node": "route",
+    "timestamp": "2026-08-30T05:05:04.550Z",
+    "input": {
+      "overallConfidence": 0.15,
+      "extractedFields": {
+        "contactName": "Karen Miller",
+        "contactEmail": "karen.m@rivaltech.io",
+        "roleOfInterest": "Lead AI/ML Researcher",
+        "source": "other",
+        "nextAction": "reject"
+      },
+      "CONFIDENCE_THRESHOLD": 0.75
+    },
+    "output": {
+      "decision": "escalate",
+      "missingFields": [],
+      "isHighConf": false
+    },
+    "reasoning": "Escalating because overallConfidence (0.15) is below threshold (0.75)."
+  }
+]

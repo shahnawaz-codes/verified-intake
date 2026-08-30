@@ -1,0 +1,80 @@
+[
+  {
+    "node": "extract",
+    "timestamp": "2026-08-30T05:05:04.513Z",
+    "input": {
+      "emailId": "email-008",
+      "emailRaw": "Hey,\n\nMy former colleague Chris Miller expressed interest in our Principal Architect position. He hasn't updated his email address on his resume yet, but you can reach out via his LinkedIn or through me. He's fantastic!\n\n- Sam"
+    },
+    "output": {
+      "extractedFields": {
+        "contactName": "Chris Miller",
+        "contactEmail": "",
+        "roleOfInterest": "Principal Architect",
+        "source": "referral",
+        "nextAction": "needs-info"
+      },
+      "fieldConfidence": {
+        "contactName": 0.9,
+        "contactEmail": 0,
+        "roleOfInterest": 0.92,
+        "source": 0.9,
+        "nextAction": 0.5
+      }
+    },
+    "reasoning": "Referral mentions Chris Miller for Principal Architect, but explicit candidate email is missing."
+  },
+  {
+    "node": "verify",
+    "timestamp": "2026-08-30T05:05:04.513Z",
+    "input": {
+      "emailRaw": "Hey,\n\nMy former colleague Chris Miller expressed interest in our Principal Architect position. He hasn't updated his email address on his resume yet, but you can reach out via his LinkedIn or through me. He's fantastic!\n\n- Sam",
+      "extractedFields": {
+        "contactName": "Chris Miller",
+        "contactEmail": "",
+        "roleOfInterest": "Principal Architect",
+        "source": "referral",
+        "nextAction": "needs-info"
+      },
+      "fieldConfidence": {
+        "contactName": 0.9,
+        "contactEmail": 0,
+        "roleOfInterest": 0.92,
+        "source": 0.9,
+        "nextAction": 0.5
+      }
+    },
+    "output": {
+      "overallConfidence": 0.4,
+      "verificationNotes": [
+        "❌ MISSING REQUIRED FIELD: 'contactEmail' is not present in raw email text.",
+        "⚠ Referral email sent by colleague Sam (samantha.reed@corp.com) without Chris Miller's email address.",
+        "✓ 'contactName' Chris Miller and 'roleOfInterest' Principal Architect verified."
+      ]
+    },
+    "reasoning": "Verification failed on required field 'contactEmail'. Automatic commit blocked."
+  },
+  {
+    "node": "route",
+    "timestamp": "2026-08-30T05:05:04.513Z",
+    "input": {
+      "overallConfidence": 0.4,
+      "extractedFields": {
+        "contactName": "Chris Miller",
+        "contactEmail": "",
+        "roleOfInterest": "Principal Architect",
+        "source": "referral",
+        "nextAction": "needs-info"
+      },
+      "CONFIDENCE_THRESHOLD": 0.75
+    },
+    "output": {
+      "decision": "escalate",
+      "missingFields": [
+        "contactEmail"
+      ],
+      "isHighConf": false
+    },
+    "reasoning": "Escalating due to missing required field(s): contactEmail."
+  }
+]

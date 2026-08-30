@@ -1,0 +1,78 @@
+[
+  {
+    "node": "extract",
+    "timestamp": "2026-08-30T05:05:04.368Z",
+    "input": {
+      "emailId": "email-001",
+      "emailRaw": "Hi Hiring Team,\n\nI am writing to express my interest in the Senior Full Stack Engineer position at your company. Attached is my resume. I have 6 years of experience building React and Node.js applications at scale. Looking forward to hearing from you!\n\nBest regards,\nSarah Jenkins\nsarah.j.dev@gmail.com"
+    },
+    "output": {
+      "extractedFields": {
+        "contactName": "Sarah Jenkins",
+        "contactEmail": "sarah.j.dev@gmail.com",
+        "roleOfInterest": "Senior Full Stack Engineer",
+        "source": "direct application",
+        "nextAction": "add to pipeline"
+      },
+      "fieldConfidence": {
+        "contactName": 0.98,
+        "contactEmail": 0.99,
+        "roleOfInterest": 0.95,
+        "source": 0.92,
+        "nextAction": 0.9
+      }
+    },
+    "reasoning": "Explicit self-identification and email provided in signature with clear job title."
+  },
+  {
+    "node": "verify",
+    "timestamp": "2026-08-30T05:05:04.369Z",
+    "input": {
+      "emailRaw": "Hi Hiring Team,\n\nI am writing to express my interest in the Senior Full Stack Engineer position at your company. Attached is my resume. I have 6 years of experience building React and Node.js applications at scale. Looking forward to hearing from you!\n\nBest regards,\nSarah Jenkins\nsarah.j.dev@gmail.com",
+      "extractedFields": {
+        "contactName": "Sarah Jenkins",
+        "contactEmail": "sarah.j.dev@gmail.com",
+        "roleOfInterest": "Senior Full Stack Engineer",
+        "source": "direct application",
+        "nextAction": "add to pipeline"
+      },
+      "fieldConfidence": {
+        "contactName": 0.98,
+        "contactEmail": 0.99,
+        "roleOfInterest": 0.95,
+        "source": 0.92,
+        "nextAction": 0.9
+      }
+    },
+    "output": {
+      "overallConfidence": 0.96,
+      "verificationNotes": [
+        "✓ Required field 'contactName' verified against email signature.",
+        "✓ Required field 'contactEmail' matches sender email.",
+        "✓ Single clear role specified in application body."
+      ]
+    },
+    "reasoning": "Adversarial verification passed with high confidence. Direct single-role application."
+  },
+  {
+    "node": "route",
+    "timestamp": "2026-08-30T05:05:04.369Z",
+    "input": {
+      "overallConfidence": 0.96,
+      "extractedFields": {
+        "contactName": "Sarah Jenkins",
+        "contactEmail": "sarah.j.dev@gmail.com",
+        "roleOfInterest": "Senior Full Stack Engineer",
+        "source": "direct application",
+        "nextAction": "add to pipeline"
+      },
+      "CONFIDENCE_THRESHOLD": 0.75
+    },
+    "output": {
+      "decision": "auto_commit",
+      "missingFields": [],
+      "isHighConf": true
+    },
+    "reasoning": "Auto-committing to CRM because required fields are present and overallConfidence (0.96) >= threshold (0.75)."
+  }
+]
