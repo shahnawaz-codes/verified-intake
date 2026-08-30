@@ -32,7 +32,7 @@ export async function runBaseline() {
 
   if (!hasConfiguredLLMKey()) {
     throw new Error(
-      "[runBaseline] No LLM API key configured. Please set GOOGLE_API_KEY, ANTHROPIC_API_KEY, or OPENAI_API_KEY in your .env file before running."
+      "[runBaseline] No LLM API key configured. Please set GOOGLE_API_KEY or GEMINI_API_KEY in your .env file before running."
     );
   }
 

@@ -1,7 +1,7 @@
 [
   {
     "node": "extract",
-    "timestamp": "2026-08-30T07:52:47.532Z",
+    "timestamp": "2026-08-30T09:08:52.358Z",
     "input": {
       "emailId": "email-004",
       "emailRaw": "Dear Hiring Manager,\n\nI am applying for the iOS Engineer role listed on your careers page. With 4 years of Swift and SwiftUI experience, I am confident in contributing to your mobile team. Please feel free to check my GitHub at github.com/dchen-ios.\n\nBest,\nDavid Chen\ndavid.chen.mobile@gmail.com"
@@ -22,11 +22,11 @@
         "nextAction": "0.8"
       }
     },
-    "reasoning": "The email explicitly states the applicant's name, email, and the role they are applying for via the careers page. Since they submitted their application directly, the source is classified as a direct application and the next logical step is to add them to the pipeline."
+    "reasoning": "The email explicitly states the applicant's name, email, and the role they are applying for via the careers page, indicating a direct application that should be added to the pipeline."
   },
   {
     "node": "verify",
-    "timestamp": "2026-08-30T07:52:49.831Z",
+    "timestamp": "2026-08-30T09:09:17.314Z",
     "input": {
       "emailRaw": "Dear Hiring Manager,\n\nI am applying for the iOS Engineer role listed on your careers page. With 4 years of Swift and SwiftUI experience, I am confident in contributing to your mobile team. Please feel free to check my GitHub at github.com/dchen-ios.\n\nBest,\nDavid Chen\ndavid.chen.mobile@gmail.com",
       "extractedFields": {
@@ -48,17 +48,17 @@
       "overallConfidence": 1,
       "verificationNotes": [
         "Contact name 'David Chen' correctly identified as the applicant.",
-        "Contact email 'david.chen.mobile@gmail.com' correctly matched from the sign-off.",
-        "Role of interest 'iOS Engineer' accurately extracted from the opening statement.",
-        "No adversarial context, rejections, or HR manager patterns detected.",
-        "No field hallucinations found; all extracted data maps directly to the raw text."
+        "Contact email 'david.chen.mobile@gmail.com' correctly matches the raw text.",
+        "Role of interest 'iOS Engineer' is explicitly stated in the email body.",
+        "No adversarial context, rejections, or HR indicators found.",
+        "No hallucinations detected; all extracted fields are fully supported by the raw text."
       ]
     },
-    "reasoning": "The extracted fields are completely accurate, well-supported by the raw email text, and present a straightforward direct application with no anomalies or multi-intent conflicts."
+    "reasoning": "The extraction is accurate, complete, and directly reflects a standard job application with no anomalies or adversarial content."
   },
   {
     "node": "route",
-    "timestamp": "2026-08-30T07:52:51.135Z",
+    "timestamp": "2026-08-30T09:09:18.938Z",
     "input": {
       "overallConfidence": 1,
       "extractedFields": {

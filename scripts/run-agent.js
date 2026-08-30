@@ -8,17 +8,13 @@ dotenv.config();
 console.log("=== RUNNING PHASE 2 LANGGRAPH AGENT PIPELINE (LIVE LLM) ===");
 
 const googleKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
-const anthropicKey = process.env.ANTHROPIC_API_KEY;
-const openaiKey = process.env.OPENAI_API_KEY;
 
-if (!googleKey && !anthropicKey && !openaiKey) {
-  console.error("ERROR: No LLM API key configured. Please set GOOGLE_API_KEY, ANTHROPIC_API_KEY, or OPENAI_API_KEY in your .env file.");
+if (!googleKey) {
+  console.error("ERROR: No LLM API key configured. Please set GOOGLE_API_KEY or GEMINI_API_KEY in your .env file.");
   process.exit(1);
 }
 
 const { ChatGoogleGenerativeAI } = require('@langchain/google-genai');
-const { ChatAnthropic } = require('@langchain/anthropic');
-const { ChatOpenAI } = require('@langchain/openai');
 const { HumanMessage, SystemMessage } = require('@langchain/core/messages');
 
 function getLLM(modelType = "accurate") {
@@ -29,12 +25,6 @@ function getLLM(modelType = "accurate") {
       model: targetModel,
       temperature: 0
     });
-  }
-  if (anthropicKey) {
-    return new ChatAnthropic({ apiKey: anthropicKey, modelName: "claude-3-5-haiku-20241022", temperature: 0 });
-  }
-  if (openaiKey) {
-    return new ChatOpenAI({ apiKey: openaiKey, modelName: "gpt-4o-mini", temperature: 0 });
   }
   throw new Error("No API key available");
 }

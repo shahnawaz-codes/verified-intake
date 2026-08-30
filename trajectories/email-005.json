@@ -1,7 +1,7 @@
 [
   {
     "node": "extract",
-    "timestamp": "2026-08-30T07:52:52.160Z",
+    "timestamp": "2026-08-30T09:09:19.979Z",
     "input": {
       "emailId": "email-005",
       "emailRaw": "Hello Team,\n\nI am applying for the Senior DevOps Engineer position. I specialize in AWS, Kubernetes, and Terraform. I have attached my CV for your review and look forward to discussing how I can support your infrastructure goals.\n\nSincerely,\nPriya Patel\npriya.patel.cloud@gmail.com"
@@ -22,11 +22,11 @@
         "nextAction": 0.8
       }
     },
-    "reasoning": "The email is a direct job application containing the candidate's explicit name, email, and target role. Based on the submission of a CV and interest in discussing the role, the appropriate next action is to add the candidate to the pipeline for review."
+    "reasoning": "The email is a direct job application containing the candidate's explicit name, email, and targeted role. The next action is inferred as adding the candidate to the pipeline for review."
   },
   {
     "node": "verify",
-    "timestamp": "2026-08-30T07:52:54.698Z",
+    "timestamp": "2026-08-30T09:09:22.650Z",
     "input": {
       "emailRaw": "Hello Team,\n\nI am applying for the Senior DevOps Engineer position. I specialize in AWS, Kubernetes, and Terraform. I have attached my CV for your review and look forward to discussing how I can support your infrastructure goals.\n\nSincerely,\nPriya Patel\npriya.patel.cloud@gmail.com",
       "extractedFields": {
@@ -48,17 +48,16 @@
       "overallConfidence": 1,
       "verificationNotes": [
         "Contact name 'Priya Patel' correctly identified as the applicant.",
-        "Contact email 'priya.patel.cloud@gmail.com' is present and matches the signature.",
-        "Role of interest 'Senior DevOps Engineer' is explicitly stated in the text.",
-        "No false applicant or adversarial context detected; this is a straightforward direct application.",
-        "No hallucinations found in the extracted fields."
+        "Contact email 'priya.patel.cloud@gmail.com' correctly extracted from the signature.",
+        "Role of interest 'Senior DevOps Engineer' explicitly mentioned in the text.",
+        "No false applicant, adversarial context, or hallucinations detected."
       ]
     },
-    "reasoning": "The extracted data perfectly aligns with the raw email text. The sender is clearly a job applicant applying for a single specified role, and all required fields are present and accurate."
+    "reasoning": "The extracted fields perfectly match the raw email text of a direct job application without any discrepancies or missing information."
   },
   {
     "node": "route",
-    "timestamp": "2026-08-30T07:52:56.422Z",
+    "timestamp": "2026-08-30T09:09:23.992Z",
     "input": {
       "overallConfidence": 1,
       "extractedFields": {

@@ -1,7 +1,7 @@
 [
   {
     "node": "extract",
-    "timestamp": "2026-08-30T07:53:22.481Z",
+    "timestamp": "2026-08-30T09:09:41.314Z",
     "input": {
       "emailId": "email-009",
       "emailRaw": "Hi there,\n\nFollowing up on my job application submitted last week. When can I expect to hear back regarding the next interview steps?\n\n- Taylor"
@@ -15,18 +15,18 @@
         "nextAction": "schedule call"
       },
       "fieldConfidence": {
-        "contactName": 0.8,
+        "contactName": 0.9,
         "contactEmail": 0,
         "roleOfInterest": 0,
-        "source": 0.9,
+        "source": 0.8,
         "nextAction": 0.7
       }
     },
-    "reasoning": "The sender explicitly mentions a previous job application and signs off as Taylor, prompting an inquiry about interview steps which suggests scheduling a follow-up call."
+    "reasoning": "The sender's name is explicitly stated as Taylor, and they mentioned following up on a recent job application, pointing to a direct application source. Since they are asking about interview steps, the next action is inferred as scheduling a call or updating them, while email and specific role are missing."
   },
   {
     "node": "verify",
-    "timestamp": "2026-08-30T07:53:24.593Z",
+    "timestamp": "2026-08-30T09:10:31.280Z",
     "input": {
       "emailRaw": "Hi there,\n\nFollowing up on my job application submitted last week. When can I expect to hear back regarding the next interview steps?\n\n- Taylor",
       "extractedFields": {
@@ -37,28 +37,29 @@
         "nextAction": "schedule call"
       },
       "fieldConfidence": {
-        "contactName": 0.8,
+        "contactName": 0.9,
         "contactEmail": 0,
         "roleOfInterest": 0,
-        "source": 0.9,
+        "source": 0.8,
         "nextAction": 0.7
       }
     },
     "output": {
-      "overallConfidence": 0.3,
+      "overallConfidence": 0.5,
       "verificationNotes": [
-        "Missing required field: contactEmail is null, making CRM record incomplete for outbound communication.",
-        "Role of interest is missing or unspecified in the raw text.",
-        "Next action 'schedule call' is an assumption/hallucination based on the email asking when to expect next steps, rather than a definitive scheduling request."
+        "Contact name 'Taylor' is correctly identified as the applicant.",
+        "Contact email is missing (null), which is expected as no email address was provided in the raw text.",
+        "Role of interest is null because no specific role was mentioned in the raw text.",
+        "Next action 'schedule call' is a reasonable inference based on the candidate asking about next interview steps, though technically an inquiry rather than a confirmed action."
       ]
     },
-    "reasoning": "The extracted data has missing required contact information (email) and hallucinates a concrete 'nextAction' from a general inquiry. Confidence is low due to missing core CRM data."
+    "reasoning": "The extracted fields accurately reflect the sparse raw email text without hallucinating information. The missing email and role limit the completeness of the record, but the data present is faithful to the source."
   },
   {
     "node": "route",
-    "timestamp": "2026-08-30T07:53:26.075Z",
+    "timestamp": "2026-08-30T09:10:33.175Z",
     "input": {
-      "overallConfidence": 0.3,
+      "overallConfidence": 0.5,
       "extractedFields": {
         "contactName": "Taylor",
         "contactEmail": null,

@@ -1,7 +1,7 @@
 [
   {
     "node": "extract",
-    "timestamp": "2026-08-30T07:53:03.255Z",
+    "timestamp": "2026-08-30T09:09:30.473Z",
     "input": {
       "emailId": "email-007",
       "emailRaw": "Hello,\n\nI saw your openings for both Senior Frontend Engineer and Engineering Manager. I have 8 years of tech lead experience so I feel qualified for either role. Please consider me for both positions or let me know which path fits better!\n\nThanks,\nJordan Lee\njordan.lee89@gmail.com"
@@ -17,16 +17,16 @@
       "fieldConfidence": {
         "contactName": 1,
         "contactEmail": 1,
-        "roleOfInterest": 0.9,
-        "source": 0.9,
+        "roleOfInterest": 1,
+        "source": 1,
         "nextAction": 0.8
       }
     },
-    "reasoning": "The candidate explicitly provided their name, email, and the two roles they are applying for in a direct application email. Given their stated experience, adding them to the pipeline for review is the appropriate next action."
+    "reasoning": "The candidate explicitly provided their name, email, and the two roles they are interested in, indicating a direct application. Based on their interest and qualifications, they should be added to the pipeline for evaluation."
   },
   {
     "node": "verify",
-    "timestamp": "2026-08-30T07:53:15.189Z",
+    "timestamp": "2026-08-30T09:09:32.900Z",
     "input": {
       "emailRaw": "Hello,\n\nI saw your openings for both Senior Frontend Engineer and Engineering Manager. I have 8 years of tech lead experience so I feel qualified for either role. Please consider me for both positions or let me know which path fits better!\n\nThanks,\nJordan Lee\njordan.lee89@gmail.com",
       "extractedFields": {
@@ -39,25 +39,25 @@
       "fieldConfidence": {
         "contactName": 1,
         "contactEmail": 1,
-        "roleOfInterest": 0.9,
-        "source": 0.9,
+        "roleOfInterest": 1,
+        "source": 1,
         "nextAction": 0.8
       }
     },
     "output": {
       "overallConfidence": 0.9,
       "verificationNotes": [
-        "Contact name and email correctly extracted from the raw email text.",
-        "Applicant is expressing interest in two distinct roles simultaneously (Senior Frontend Engineer and Engineering Manager), which triggers the multi-intent audit flag.",
-        "No hallucinations detected; extracted fields accurately reflect the sender's stated intent.",
-        "Sender is clearly an applicant and not an HR manager or rejection sender."
+        "Contact name and email are accurately extracted from the raw text.",
+        "Candidate explicitly expresses interest in multiple roles (Senior Frontend Engineer and Engineering Manager), which triggers the multi-intent / dual roles check, but the extractor successfully captured both in 'roleOfInterest'.",
+        "No false applicant context or HR rejection detected; this is a legitimate candidate direct application.",
+        "No field hallucinations found."
       ]
     },
-    "reasoning": "The extracted data accurately captures the candidate's information and multi-role application intent. All required fields are present and valid, with no hallucinations or false applicant contexts found."
+    "reasoning": "The extraction is accurate and handles the multi-intent role application correctly without inventing extraneous data."
   },
   {
     "node": "route",
-    "timestamp": "2026-08-30T07:53:16.594Z",
+    "timestamp": "2026-08-30T09:09:34.505Z",
     "input": {
       "overallConfidence": 0.9,
       "extractedFields": {
@@ -74,6 +74,6 @@
       "missingFields": [],
       "isHighConf": true
     },
-    "reasoning": "Escalating due to verification risk audit note(s): \"Applicant is expressing interest in two distinct roles simultaneously (Senior Frontend Engineer and Engineering Manager), which triggers the multi-intent audit flag.\"."
+    "reasoning": "Escalating due to verification risk audit note(s): \"Candidate explicitly expresses interest in multiple roles (Senior Frontend Engineer and Engineering Manager), which triggers the multi-intent / dual roles check, but the extractor successfully captured both in 'roleOfInterest'.\"."
   }
 ]

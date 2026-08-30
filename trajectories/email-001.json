@@ -1,7 +1,7 @@
 [
   {
     "node": "extract",
-    "timestamp": "2026-08-30T07:51:45.541Z",
+    "timestamp": "2026-08-30T09:08:35.399Z",
     "input": {
       "emailId": "email-001",
       "emailRaw": "Hi Hiring Team,\n\nI am writing to express my interest in the Senior Full Stack Engineer position at your company. Attached is my resume. I have 6 years of experience building React and Node.js applications at scale. Looking forward to hearing from you!\n\nBest regards,\nSarah Jenkins\nsarah.j.dev@gmail.com"
@@ -18,15 +18,15 @@
         "contactName": 1,
         "contactEmail": 1,
         "roleOfInterest": 1,
-        "source": 1,
+        "source": 0.9,
         "nextAction": 0.8
       }
     },
-    "reasoning": "The candidate explicitly stated her name, email, and the role she is applying for in a direct application email. Adding her to the pipeline is the standard next action for incoming job applications."
+    "reasoning": "The candidate explicitly stated her name, email, and the exact role she is applying for in the body and sign-off of the email. Since she reached out directly with her resume, the source is classified as a direct application and the natural next step is to add her to the candidate pipeline."
   },
   {
     "node": "verify",
-    "timestamp": "2026-08-30T07:51:48.349Z",
+    "timestamp": "2026-08-30T09:08:38.127Z",
     "input": {
       "emailRaw": "Hi Hiring Team,\n\nI am writing to express my interest in the Senior Full Stack Engineer position at your company. Attached is my resume. I have 6 years of experience building React and Node.js applications at scale. Looking forward to hearing from you!\n\nBest regards,\nSarah Jenkins\nsarah.j.dev@gmail.com",
       "extractedFields": {
@@ -40,7 +40,7 @@
         "contactName": 1,
         "contactEmail": 1,
         "roleOfInterest": 1,
-        "source": 1,
+        "source": 0.9,
         "nextAction": 0.8
       }
     },
@@ -48,17 +48,17 @@
       "overallConfidence": 1,
       "verificationNotes": [
         "Contact name 'Sarah Jenkins' correctly identified as the applicant.",
-        "Contact email 'sarah.j.dev@gmail.com' correctly matched from the signature.",
-        "Role of interest 'Senior Full Stack Engineer' explicitly stated in the email body.",
-        "No false applicant, adversarial context, or dual-role confusion detected.",
-        "No hallucinated fields found."
+        "Contact email 'sarah.j.dev@gmail.com' correctly matched from the email signature.",
+        "Role of interest 'Senior Full Stack Engineer' is explicitly mentioned in the text.",
+        "No false applicant, adversarial context, or hallucinations detected.",
+        "Required fields are fully present and accurate."
       ]
     },
-    "reasoning": "The extraction is accurate, complete, and directly supported by the raw email text without any adversarial context or hallucinations."
+    "reasoning": "The extracted fields accurately reflect the raw email text of a direct job application. All data points are supported by the text with no hallucinations or adversarial concerns."
   },
   {
     "node": "route",
-    "timestamp": "2026-08-30T07:52:36.762Z",
+    "timestamp": "2026-08-30T09:08:39.658Z",
     "input": {
       "overallConfidence": 1,
       "extractedFields": {

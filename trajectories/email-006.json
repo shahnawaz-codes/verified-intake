@@ -1,7 +1,7 @@
 [
   {
     "node": "extract",
-    "timestamp": "2026-08-30T07:52:57.446Z",
+    "timestamp": "2026-08-30T09:09:25.022Z",
     "input": {
       "emailId": "email-006",
       "emailRaw": "Hi Recruiting Team,\n\nRepresenting Apex Talent, I am submitting Michael Chang (m.chang@talentmail.org) for your open Engineering Manager position. Michael has led teams of 12+ engineers at mid-size SaaS startups. Let me know if you would like to line up an interview.\n\nBest,\nMark Thompson\nApex Recruiting"
@@ -22,11 +22,11 @@
         "nextAction": 0.9
       }
     },
-    "reasoning": "Candidate name and email were explicitly stated in the submission text along with the target role. Since an external agency is submitting the candidate, the source is categorized as a referral and the next action is to schedule an interview/call."
+    "reasoning": "Candidate details, email, and target role are explicitly stated in the submission text. The source is classified as a referral since an external agency representative is submitting the candidate, and the next action is inferred as scheduling a call based on the sender's prompt to line up an interview."
   },
   {
     "node": "verify",
-    "timestamp": "2026-08-30T07:52:59.915Z",
+    "timestamp": "2026-08-30T09:09:27.701Z",
     "input": {
       "emailRaw": "Hi Recruiting Team,\n\nRepresenting Apex Talent, I am submitting Michael Chang (m.chang@talentmail.org) for your open Engineering Manager position. Michael has led teams of 12+ engineers at mid-size SaaS startups. Let me know if you would like to line up an interview.\n\nBest,\nMark Thompson\nApex Recruiting",
       "extractedFields": {
@@ -47,16 +47,15 @@
     "output": {
       "overallConfidence": 0.2,
       "verificationNotes": [
-        "False Applicant / Adversarial Context: The contact name and email extracted belong to Michael Chang, but the email was actually written and sent by Mark Thompson from Apex Recruiting. Michael Chang is a candidate being represented by an agency, not the person submitting the form or directly communicating.",
-        "Field Hallucinations: Extractor conflated the candidate's details with the primary contact/sender details.",
-        "Missing Required Fields: The actual sender/contact name should be Mark Thompson, and his email is missing from the extraction."
+        "False Applicant / Adversarial Context: The contactName ('Michael Chang') and contactEmail are for the candidate being represented, but the actual sender of the email is Mark Thompson from Apex Recruiting. The CRM is capturing the candidate instead of the primary contact/sender, or misattributing the submission source.",
+        "Field Hallucination / Misattribution: The extracted contact details belong to the candidate, not the person initiating communication (Mark Thompson)."
       ]
     },
-    "reasoning": "The extraction system failed the adversarial check by pulling the candidate's name and email instead of the actual sender's contact information. Mark Thompson is the recruiter representing Apex Talent, while Michael Chang is the candidate."
+    "reasoning": "The extracted contact details belong to the candidate (Michael Chang) rather than the actual sender of the email (Mark Thompson, an agency recruiter). This violates CRM data integrity standards regarding who the contact entity represents."
   },
   {
     "node": "route",
-    "timestamp": "2026-08-30T07:53:02.223Z",
+    "timestamp": "2026-08-30T09:09:29.420Z",
     "input": {
       "overallConfidence": 0.2,
       "extractedFields": {
@@ -73,6 +72,6 @@
       "missingFields": [],
       "isHighConf": false
     },
-    "reasoning": "Escalating due to verification risk audit note(s): \"False Applicant / Adversarial Context: The contact name and email extracted belong to Michael Chang, but the email was actually written and sent by Mark Thompson from Apex Recruiting. Michael Chang is a candidate being represented by an agency, not the person submitting the form or directly communicating.; Missing Required Fields: The actual sender/contact name should be Mark Thompson, and his email is missing from the extraction.\"."
+    "reasoning": "Escalating due to verification risk audit note(s): \"False Applicant / Adversarial Context: The contactName ('Michael Chang') and contactEmail are for the candidate being represented, but the actual sender of the email is Mark Thompson from Apex Recruiting. The CRM is capturing the candidate instead of the primary contact/sender, or misattributing the submission source.; Field Hallucination / Misattribution: The extracted contact details belong to the candidate, not the person initiating communication (Mark Thompson).\"."
   }
 ]

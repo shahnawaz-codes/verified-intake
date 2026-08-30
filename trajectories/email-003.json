@@ -1,7 +1,7 @@
 [
   {
     "node": "extract",
-    "timestamp": "2026-08-30T07:52:42.860Z",
+    "timestamp": "2026-08-30T09:08:47.554Z",
     "input": {
       "emailId": "email-003",
       "emailRaw": "Hi Dave,\n\nThanks for reaching out regarding the Lead Product Designer role. I read the job description and I'd love to chat. My calendar is open on Thursday afternoon. You can reach me at elena.rostova@outlook.com or 555-0192.\n\nThanks,\nElena Rostova"
@@ -22,11 +22,11 @@
         "nextAction": 0.9
       }
     },
-    "reasoning": "The email clearly states the candidate's name, email, and role of interest. The source is inferred as recruiter outreach since she mentions Dave reaching out first, and the next action is to schedule a call based on her calendar availability."
+    "reasoning": "The email is a direct reply to a recruiter ('Thanks for reaching out') with explicit contact details, the role mentioned, and availability to chat on Thursday, implying a scheduling action."
   },
   {
     "node": "verify",
-    "timestamp": "2026-08-30T07:52:45.196Z",
+    "timestamp": "2026-08-30T09:08:49.859Z",
     "input": {
       "emailRaw": "Hi Dave,\n\nThanks for reaching out regarding the Lead Product Designer role. I read the job description and I'd love to chat. My calendar is open on Thursday afternoon. You can reach me at elena.rostova@outlook.com or 555-0192.\n\nThanks,\nElena Rostova",
       "extractedFields": {
@@ -47,18 +47,19 @@
     "output": {
       "overallConfidence": 1,
       "verificationNotes": [
-        "Contact name 'Elena Rostova' correctly identified as the candidate replying to recruiter outreach.",
-        "Email address 'elena.rostova@outlook.com' matches the raw text exactly.",
+        "Contact name 'Elena Rostova' correctly matches the email sign-off and is the applicant responding to outreach.",
+        "Contact email 'elena.rostova@outlook.com' is explicitly present in the text.",
         "Role of interest 'Lead Product Designer' is explicitly mentioned in the text.",
-        "Source and nextAction fields are accurately derived from the context of the email.",
-        "No hallucinations, false applicants, or missing required fields detected."
+        "Source 'recruiter outreach' correctly reflects that Dave reached out to Elena.",
+        "Next action 'schedule call' accurately reflects the scheduling intent ('chat' on Thursday afternoon).",
+        "No hallucinations, false applicant contexts, or missing required fields detected."
       ]
     },
-    "reasoning": "The extracted fields are completely consistent with the raw email text, representing a valid applicant response without any adversarial context or hallucinations."
+    "reasoning": "The extracted fields accurately and faithfully represent the raw email text without any hallucinations, adversarial intent, or missing required fields. All data points are fully verified."
   },
   {
     "node": "route",
-    "timestamp": "2026-08-30T07:52:46.493Z",
+    "timestamp": "2026-08-30T09:08:51.330Z",
     "input": {
       "overallConfidence": 1,
       "extractedFields": {
