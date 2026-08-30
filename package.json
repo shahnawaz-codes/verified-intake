@@ -12,11 +12,9 @@
     "eval": "node scripts/eval.js"
   },
   "dependencies": {
-    "@langchain/anthropic": "^0.3.12",
     "@langchain/core": "^1.2.9",
     "@langchain/google-genai": "^2.3.0",
     "@langchain/langgraph": "^1.4.13",
-    "@langchain/openai": "^0.4.4",
     "better-sqlite3": "^11.8.0",
     "clsx": "^2.1.1",
     "dotenv": "^17.4.2",
