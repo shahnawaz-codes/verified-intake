@@ -93,7 +93,6 @@ Follow these exact steps to reproduce the evaluation metrics from a clean reposi
 ### Step 1: Clone & Install Dependencies
 ```bash
 git clone <repository-url>
-cd Agent_dataEntry
 npm install
 ```
 
