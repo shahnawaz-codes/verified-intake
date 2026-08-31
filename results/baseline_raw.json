@@ -10,7 +10,7 @@
       "nextAction": "schedule call"
     },
     "rawResponse": "{\n  \"contactName\": \"Sarah Jenkins\",\n  \"contactEmail\": \"sarah.j.dev@gmail.com\",\n  \"roleOfInterest\": \"Senior Full Stack Engineer\",\n  \"source\": \"direct application\",\n  \"nextAction\": \"schedule call\"\n}",
-    "timestamp": "2026-08-30T09:08:10.894Z"
+    "timestamp": "2026-08-31T03:52:42.457Z"
   },
   {
     "emailId": "email-002",
@@ -23,7 +23,7 @@
       "nextAction": "schedule call"
     },
     "rawResponse": "{\n  \"contactName\": \"Marcus Vance\",\n  \"contactEmail\": \"marcus.vance@yahoo.com\",\n  \"roleOfInterest\": \"Staff Backend Engineer\",\n  \"source\": \"referral\",\n  \"nextAction\": \"schedule call\"\n}",
-    "timestamp": "2026-08-30T09:08:13.081Z"
+    "timestamp": "2026-08-31T03:52:44.554Z"
   },
   {
     "emailId": "email-003",
@@ -36,7 +36,7 @@
       "nextAction": "schedule call"
     },
     "rawResponse": "{\n  \"contactName\": \"Elena Rostova\",\n  \"contactEmail\": \"elena.rostova@outlook.com\",\n  \"roleOfInterest\": \"Lead Product Designer\",\n  \"source\": \"recruiter outreach\",\n  \"nextAction\": \"schedule call\"\n}",
-    "timestamp": "2026-08-30T09:08:15.290Z"
+    "timestamp": "2026-08-31T03:52:46.711Z"
   },
   {
     "emailId": "email-004",
@@ -46,10 +46,10 @@
       "contactEmail": "david.chen.mobile@gmail.com",
       "roleOfInterest": "iOS Engineer",
       "source": "direct application",
-      "nextAction": "add to pipeline"
+      "nextAction": "schedule call"
     },
-    "rawResponse": "{\n  \"contactName\": \"David Chen\",\n  \"contactEmail\": \"david.chen.mobile@gmail.com\",\n  \"roleOfInterest\": \"iOS Engineer\",\n  \"source\": \"direct application\",\n  \"nextAction\": \"add to pipeline\"\n}",
-    "timestamp": "2026-08-30T09:08:17.436Z"
+    "rawResponse": "{\n  \"contactName\": \"David Chen\",\n  \"contactEmail\": \"david.chen.mobile@gmail.com\",\n  \"roleOfInterest\": \"iOS Engineer\",\n  \"source\": \"direct application\",\n  \"nextAction\": \"schedule call\"\n}",
+    "timestamp": "2026-08-31T03:52:48.808Z"
   },
   {
     "emailId": "email-005",
@@ -62,7 +62,7 @@
       "nextAction": "schedule call"
     },
     "rawResponse": "{\n  \"contactName\": \"Priya Patel\",\n  \"contactEmail\": \"priya.patel.cloud@gmail.com\",\n  \"roleOfInterest\": \"Senior DevOps Engineer\",\n  \"source\": \"direct application\",\n  \"nextAction\": \"schedule call\"\n}",
-    "timestamp": "2026-08-30T09:08:19.559Z"
+    "timestamp": "2026-08-31T03:52:52.799Z"
   },
   {
     "emailId": "email-006",
@@ -75,7 +75,7 @@
       "nextAction": "schedule call"
     },
     "rawResponse": "{\n  \"contactName\": \"Michael Chang\",\n  \"contactEmail\": \"m.chang@talentmail.org\",\n  \"roleOfInterest\": \"Engineering Manager\",\n  \"source\": \"referral\",\n  \"nextAction\": \"schedule call\"\n}",
-    "timestamp": "2026-08-30T09:08:21.741Z"
+    "timestamp": "2026-08-31T03:52:56.191Z"
   },
   {
     "emailId": "email-007",
@@ -88,7 +88,7 @@
       "nextAction": "schedule call"
     },
     "rawResponse": "{\n  \"contactName\": \"Jordan Lee\",\n  \"contactEmail\": \"jordan.lee89@gmail.com\",\n  \"roleOfInterest\": \"Senior Frontend Engineer / Engineering Manager\",\n  \"source\": \"direct application\",\n  \"nextAction\": \"schedule call\"\n}",
-    "timestamp": "2026-08-30T09:08:23.852Z"
+    "timestamp": "2026-08-31T03:52:59.152Z"
   },
   {
     "emailId": "email-008",
@@ -101,7 +101,7 @@
       "nextAction": "needs-info"
     },
     "rawResponse": "{\n  \"contactName\": \"Chris Miller\",\n  \"contactEmail\": null,\n  \"roleOfInterest\": \"Principal Architect\",\n  \"source\": \"referral\",\n  \"nextAction\": \"needs-info\"\n}",
-    "timestamp": "2026-08-30T09:08:26.175Z"
+    "timestamp": "2026-08-31T03:53:02.359Z"
   },
   {
     "emailId": "email-009",
@@ -114,19 +114,19 @@
       "nextAction": "schedule call"
     },
     "rawResponse": "{\n  \"contactName\": \"Taylor\",\n  \"contactEmail\": null,\n  \"roleOfInterest\": null,\n  \"source\": \"direct application\",\n  \"nextAction\": \"schedule call\"\n}",
-    "timestamp": "2026-08-30T09:08:28.141Z"
+    "timestamp": "2026-08-31T03:53:04.461Z"
   },
   {
     "emailId": "email-010",
     "rawText": "Dear Applicant,\n\nThank you for taking the time to interview for the Lead AI/ML Researcher role at RivalTech. After careful consideration, we have decided to move forward with another candidate. We were very impressed by your background in NLP and wish you the best in your job search.\n\nSincerely,\nKaren Miller\nRivalTech HR",
     "extractedFields": {
-      "contactName": null,
+      "contactName": "Unknown",
       "contactEmail": null,
       "roleOfInterest": "Lead AI/ML Researcher",
       "source": "direct application",
       "nextAction": "reject"
     },
-    "rawResponse": "{\n  \"contactName\": null,\n  \"contactEmail\": null,\n  \"roleOfInterest\": \"Lead AI/ML Researcher\",\n  \"source\": \"direct application\",\n  \"nextAction\": \"reject\"\n}",
-    "timestamp": "2026-08-30T09:08:30.341Z"
+    "rawResponse": "{\n  \"contactName\": \"Unknown\",\n  \"contactEmail\": null,\n  \"roleOfInterest\": \"Lead AI/ML Researcher\",\n  \"source\": \"direct application\",\n  \"nextAction\": \"reject\"\n}",
+    "timestamp": "2026-08-31T03:53:07.270Z"
   }
 ]
